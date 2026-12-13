@@ -1,0 +1,2430 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Новогодняя мастерская — Персональные открытки и календари 2027</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Manrope', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            canvas: '#F7F6F1',
+            surface: '#FFFFFF',
+            ink: '#252B27',
+            muted: '#777D77',
+            line: '#E7E5DE',
+            forest: '#173F32',
+            forestDark: '#102C24',
+            forestSoft: '#EFF4F1',
+            gold: '#B99A60',
+            champagne: '#E9DFC8',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #F7F6F1;
+      color: #252B27;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(rgba(185, 154, 96, 0.09) 1px, transparent 1px),
+        radial-gradient(rgba(23, 63, 50, 0.035) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(233, 223, 200, 0.22) 0%, rgba(247, 246, 241, 0) 360px);
+      background-size: 28px 28px, 44px 44px, 100% 100%;
+      background-position: 0 0, 14px 14px, 0 0;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F7F6F1;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D8D4C9;
+      border-radius: 9999px;
+    }
+
+    .workshop-card {
+      background-color: #FFFFFF;
+      border: 1px solid #E7E5DE;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(23, 63, 50, 0.03), 0 1px 2px rgba(37, 43, 39, 0.02);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-primary-spruce {
+      background-color: #173F32;
+      color: #FFFFFF;
+      transition: background-color 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease;
+    }
+    .btn-primary-spruce:hover {
+      background-color: #102C24;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(16, 44, 36, 0.16);
+    }
+    .btn-primary-spruce:active {
+      transform: translateY(0);
+    }
+
+    .postcard-mat {
+      position: relative;
+      background: #FFFEFB;
+      border: 1px solid #E7E5DE;
+      border-radius: 10px;
+      padding: 10px;
+      box-shadow: 0 10px 28px -12px rgba(23, 63, 50, 0.14), 0 2px 6px rgba(37, 43, 39, 0.04);
+    }
+    .postcard-gold-frame {
+      position: relative;
+      border: 1px solid rgba(185, 154, 96, 0.58);
+      border-radius: 6px;
+      padding: 5px;
+      background: #FFFFFF;
+    }
+    .postcard-corner {
+      position: absolute;
+      width: 11px;
+      height: 11px;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .postcard-corner-tl { top: 2px; left: 2px; border-top: 1.5px solid #B99A60; border-left: 1.5px solid #B99A60; }
+    .postcard-corner-tr { top: 2px; right: 2px; border-top: 1.5px solid #B99A60; border-right: 1.5px solid #B99A60; }
+    .postcard-corner-bl { bottom: 2px; left: 2px; border-bottom: 1.5px solid #B99A60; border-left: 1.5px solid #B99A60; }
+    .postcard-corner-br { bottom: 2px; right: 2px; border-bottom: 1.5px solid #B99A60; border-right: 1.5px solid #B99A60; }
+
+    .festive-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: #B99A60;
+      opacity: 0.7;
+    }
+    .festive-divider::before,
+    .festive-divider::after {
+      content: '';
+      height: 1px;
+      flex: 1;
+      max-width: 140px;
+      background: linear-gradient(90deg, transparent, rgba(185, 154, 96, 0.55), transparent);
+    }
+
+    @keyframes softGlow {
+      0%, 100% { opacity: 0.65; box-shadow: 0 0 0 0 rgba(185, 154, 96, 0.35); }
+      50% { opacity: 1; box-shadow: 0 0 6px 1.5px rgba(185, 154, 96, 0.45); }
+    }
+    .gold-dot-glow {
+      animation: softGlow 3.2s ease-in-out infinite;
+    }
+
+    @keyframes subtleSnowDrift {
+      0% { transform: translateY(-10px) translateX(0); opacity: 0; }
+      15% { opacity: 0.45; }
+      85% { opacity: 0.35; }
+      100% { transform: translateY(105vh) translateX(18px); opacity: 0; }
+    }
+    .snow-flake-dot {
+      position: fixed;
+      top: -10px;
+      border-radius: 9999px;
+      background: #B99A60;
+      pointer-events: none;
+      z-index: 1;
+      animation: subtleSnowDrift linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .snow-flake-dot,
+      .gold-dot-glow {
+        animation: none !important;
+      }
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .modal-panel,
+    .step-panel:not(.hidden) {
+      animation: fadeSlide 0.2s ease-out forwards;
+    }
+
+    details > summary {
+      list-style: none;
+    }
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+  </style>
+</head>
+<body class="font-sans text-ink min-h-screen flex flex-col relative">
+
+  <!-- Деликатный фоновый слой -->
+  <div class="hidden md:block pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
+    <span class="snow-flake-dot" style="left: 9%; width: 3px; height: 3px; animation-duration: 26s; animation-delay: 0s;"></span>
+    <span class="snow-flake-dot" style="left: 28%; width: 2.5px; height: 2.5px; animation-duration: 32s; animation-delay: -9s;"></span>
+    <span class="snow-flake-dot" style="left: 54%; width: 3px; height: 3px; animation-duration: 29s; animation-delay: -16s;"></span>
+    <span class="snow-flake-dot" style="left: 77%; width: 2.5px; height: 2.5px; animation-duration: 34s; animation-delay: -5s;"></span>
+    <span class="snow-flake-dot" style="left: 92%; width: 3px; height: 3px; animation-duration: 28s; animation-delay: -21s;"></span>
+
+    <svg class="absolute top-36 left-6 w-10 h-10 text-forest/[0.08]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+      <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07" />
+      <circle cx="12" cy="12" r="2.5" />
+    </svg>
+    <svg class="absolute top-[52%] right-8 w-8 h-8 text-gold/[0.14]" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2z" />
+    </svg>
+  </div>
+
+  <!-- Тонкая нить гирлянды сверху -->
+  <div class="pointer-events-none relative z-40 w-full h-3 overflow-hidden bg-surface/95" aria-hidden="true">
+    <svg class="w-full h-full" preserveAspectRatio="none" viewBox="0 0 1200 18" fill="none">
+      <path d="M0 3 Q 150 15, 300 4 T 600 4 T 900 4 T 1200 3" stroke="#B99A60" stroke-opacity="0.35" stroke-width="1" />
+      <circle cx="150" cy="9.5" r="2" fill="#B99A60" fill-opacity="0.7" />
+      <circle cx="450" cy="9.5" r="2" fill="#E9DFC8" />
+      <circle cx="450" cy="9.5" r="1.2" fill="#B99A60" fill-opacity="0.85" />
+      <circle cx="750" cy="9.5" r="2" fill="#B99A60" fill-opacity="0.65" />
+      <circle cx="1050" cy="9.5" r="2" fill="#B99A60" fill-opacity="0.7" />
+    </svg>
+  </div>
+
+  <!-- ==================== 1. HEADER ==================== -->
+  <header class="sticky top-0 z-30 bg-surface/95 backdrop-blur-sm border-b border-line">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#" class="flex items-center gap-2.5 shrink-0 group">
+        <div class="relative w-9 h-9 rounded-[10px] bg-forest text-champagne flex items-center justify-center shadow-xs border border-gold/45">
+          <svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 1.5l2.1 7.4L21.5 11l-7.4 2.1L12 20.5l-2.1-7.4L2.5 11l7.4-2.1L12 1.5z"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="font-display font-bold text-sm sm:text-base text-ink flex items-center gap-1.5 group-hover:text-forest transition-colors">
+            <span>Новогодняя мастерская</span>
+            <svg class="w-3 h-3 text-gold shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2z"/>
+            </svg>
+          </span>
+          <span class="text-[11px] text-muted block">Открытки и календари • Геленджик</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-muted">
+        <a href="#constructor" class="hover:text-forest transition-colors">Конструктор</a>
+        <a href="#examples" class="hover:text-forest transition-colors">Примеры</a>
+        <a href="#how-it-works" class="hover:text-forest transition-colors">Как проходит заказ</a>
+      </nav>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <div class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface border border-champagne text-[11px] font-medium text-ink shadow-2xs">
+          <span class="w-2 h-2 rounded-full bg-gold gold-dot-glow"></span>
+          <span>Принимаем заказы к Новому 2027 году</span>
+        </div>
+        <a href="#constructor" class="btn-primary-spruce px-3.5 sm:px-4 py-2 rounded-[10px] text-xs sm:text-sm font-medium">
+          Создать
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 relative z-10">
+
+    <!-- ==================== 2. HERO ==================== -->
+    <section class="relative border-b border-line bg-surface/85 overflow-hidden">
+      <div class="hidden sm:block pointer-events-none absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-gold/55 to-transparent"></div>
+
+      <svg class="hidden lg:block pointer-events-none absolute -top-2 -left-2 w-44 h-44 text-forest/[0.11]" viewBox="0 0 180 180" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true">
+        <path d="M-5 10 C 35 28, 78 52, 128 96" />
+        <path d="M22 22 L 10 42 M22 22 L 44 16" />
+        <path d="M46 35 L 30 58 M46 35 L 70 28" />
+        <path d="M72 52 L 54 76 M72 52 L 96 46" />
+        <path d="M98 71 L 82 94 M98 71 L 120 66" />
+        <circle cx="132" cy="100" r="2.5" fill="#B99A60" stroke="none" opacity="0.55" />
+      </svg>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16 lg:py-20 relative">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+          <div class="lg:col-span-6 space-y-5">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surface border border-champagne text-forest text-xs font-semibold shadow-2xs">
+              <span id="heroBasePriceBadge">От 250 ₽</span>
+              <span class="text-gold">✦</span>
+              <span class="text-ink/80">Новогодний сезон 2027</span>
+            </div>
+
+            <div class="space-y-3">
+              <h1 class="font-display text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-tight text-ink leading-[1.14]">
+                Вся семья — на одной новогодней открытке
+              </h1>
+              <div class="flex items-center gap-2.5" aria-hidden="true">
+                <span class="h-[1px] w-12 bg-gold/65"></span>
+                <svg class="w-3 h-3 text-gold" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2z"/>
+                </svg>
+                <span class="h-[1px] w-6 bg-gold/35"></span>
+              </div>
+            </div>
+
+            <p class="text-base sm:text-lg text-muted leading-relaxed">
+              Даже если вы живёте в разных городах или давно не фотографировались вместе. Объединим фотографии близких, добавим праздничную атмосферу и создадим открытку, которую захочется сохранить.
+            </p>
+
+            <p class="text-xs sm:text-sm font-medium text-ink/85 pt-1">
+              Цифровая открытка • Оживление фото • Печать • Календарь
+            </p>
+
+            <div class="pt-2 flex flex-wrap items-center gap-3">
+              <a href="#constructor" class="btn-primary-spruce inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-[10px] font-semibold text-sm sm:text-base shadow-sm w-full sm:w-auto">
+                <span>Создать свою открытку</span>
+                <svg class="w-4 h-4 text-champagne" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </a>
+              <a href="#examples" class="inline-flex items-center justify-center px-5 py-3.5 rounded-[10px] border border-line hover:border-gold bg-surface text-ink font-medium text-sm transition-colors w-full sm:w-auto">
+                Посмотреть примеры
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="postcard-mat">
+              <div class="postcard-gold-frame">
+                <span class="postcard-corner postcard-corner-tl"></span>
+                <span class="postcard-corner postcard-corner-tr"></span>
+                <span class="postcard-corner postcard-corner-bl"></span>
+                <span class="postcard-corner postcard-corner-br"></span>
+                <div class="relative rounded-[4px] overflow-hidden bg-champagne/30 aspect-[4/5] sm:aspect-[4/3] lg:aspect-[4/4.3]">
+                  <img
+                    id="heroShowcaseImg"
+                    src="images/hero-family-card.jpg"
+                    alt="Пример оформления семейной новогодней открытки 2027"
+                    class="w-full h-full object-cover"
+                    onerror="handleHeroImageFallback(this)"
+                  />
+                  <div id="heroFallbackCard" class="hidden absolute inset-0 bg-gradient-to-br from-forest to-forestDark text-champagne flex flex-col justify-between p-6">
+                    <div class="flex justify-between items-start text-xs">
+                      <span class="uppercase tracking-widest text-gold font-semibold">2027</span>
+                      <span class="text-champagne/80">Новогодняя мастерская</span>
+                    </div>
+                    <div class="my-auto text-center space-y-3 py-6">
+                      <div class="w-14 h-14 mx-auto rounded-full bg-white/10 border border-gold/40 flex items-center justify-center text-gold">
+                        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M12 1.5l2.35 7.15L21.5 11l-7.15 2.35L12 20.5l-2.35-7.15L2.5 11l7.15-2.35L12 1.5z"/>
+                        </svg>
+                      </div>
+                      <p class="font-display text-xl font-semibold text-white">С наступающим Новым 2027 годом!</p>
+                      <p class="text-xs text-champagne/85 max-w-xs mx-auto">Несколько поколений семьи, бережно объединённых в одной тёплой новогодней композиции.</p>
+                    </div>
+                    <div class="text-center text-[11px] text-champagne/70 border-t border-white/15 pt-3">
+                      Положите фото примера в <code class="text-white">images/hero-family-card.jpg</code>
+                    </div>
+                  </div>
+
+                  <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-white/92 backdrop-blur-xs border border-champagne text-[11px] font-semibold text-ink">
+                    Пример оформления
+                  </span>
+                </div>
+              </div>
+              <div class="pt-3 px-1 flex items-center justify-between gap-3 text-xs text-muted">
+                <span>Семья из нескольких поколений в единой праздничной композиции</span>
+                <button type="button" id="heroZoomBtn" class="text-forest font-semibold hover:underline shrink-0">
+                  Увеличить
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. ИНТЕРАКТИВНЫЙ КОНСТРУКТОР ==================== -->
+    <section id="constructor" class="py-12 sm:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="mb-6 sm:mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <p class="text-xs uppercase tracking-widest text-gold font-semibold mb-1.5">✦ Онлайн-конструктор</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink">Соберите ваш заказ за 5 шагов</h2>
+          </div>
+          <p class="text-xs text-muted">Все изменения сохраняются при переходе между этапами</p>
+        </div>
+
+        <!-- Индикатор этапов -->
+        <div class="workshop-card p-2 sm:p-2.5 mb-6 overflow-x-auto">
+          <div id="stepNav" class="flex items-center gap-1.5 min-w-max sm:min-w-0 sm:grid sm:grid-cols-5"></div>
+        </div>
+
+        <!-- Мобильный предпросмотр -->
+        <div class="lg:hidden mb-6">
+          <details id="mobilePreviewDetails" class="workshop-card overflow-hidden">
+            <summary class="px-4 py-3.5 flex items-center justify-between cursor-pointer select-none">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-2 h-2 rounded-full bg-gold shrink-0"></span>
+                <span class="text-sm font-semibold text-ink truncate">Предварительный макет и смета</span>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span id="mobileAccordionTotal" class="text-sm font-bold text-forest">250 ₽</span>
+                <svg class="w-4 h-4 text-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                </svg>
+              </div>
+            </summary>
+            <div id="mobilePreviewContainer" class="px-4 pb-4 pt-2 border-t border-line"></div>
+          </details>
+        </div>
+
+        <!-- Двухколоночная сетка конструктора -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+          <!-- ЛЕВАЯ КОЛОНКА: 5 шагов -->
+          <div class="lg:col-span-7 space-y-6">
+
+            <!-- ===== ШАГ 1 ===== -->
+            <div id="step-1" class="step-panel workshop-card p-5 sm:p-6 space-y-6">
+              <div>
+                <h3 class="font-display text-lg sm:text-xl font-bold text-ink">1. Выберите сценарий заказа</h3>
+                <p class="text-sm text-muted mt-1">От сценария зависит, какие фотографии понадобятся и как будет рассчитана работа.</p>
+              </div>
+
+              <div id="scenarioCards" class="space-y-3"></div>
+              <div id="step1Error" class="hidden text-xs sm:text-sm text-red-700 bg-red-50 border border-red-200 rounded-xl px-4 py-3"></div>
+              <div id="uploadWorkspace" class="hidden pt-4 border-t border-line space-y-5"></div>
+
+              <div class="pt-4 border-t border-line flex items-center justify-between gap-3">
+                <span class="text-xs text-muted">Фото можно загрузить сейчас или прикрепить позже в Telegram</span>
+                <button type="button" data-next-step="2" class="btn-primary-spruce px-5 py-2.5 rounded-[10px] text-sm font-semibold shrink-0">
+                  Далее: Стиль →
+                </button>
+              </div>
+            </div>
+
+            <!-- ===== ШАГ 2 ===== -->
+            <div id="step-2" class="step-panel hidden workshop-card p-5 sm:p-6 space-y-6">
+              <div>
+                <h3 class="font-display text-lg sm:text-xl font-bold text-ink">2. Выберите стиль оформления</h3>
+                <p class="text-sm text-muted mt-1">Нажмите на карточку, чтобы выбрать фотозону, или увеличьте пример оформления.</p>
+              </div>
+
+              <div id="stylesGallery" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+
+              <div class="pt-4 border-t border-line flex items-center justify-between gap-3">
+                <button type="button" data-prev-step="1" class="px-4 py-2.5 rounded-[10px] border border-line hover:border-gold text-sm font-medium text-ink transition-colors">
+                  ← Назад
+                </button>
+                <button type="button" data-next-step="3" class="btn-primary-spruce px-5 py-2.5 rounded-[10px] text-sm font-semibold">
+                  Далее: Услуги и формат →
+                </button>
+              </div>
+            </div>
+
+            <!-- ===== ШАГ 3 ===== -->
+            <div id="step-3" class="step-panel hidden workshop-card p-5 sm:p-6 space-y-6">
+              <div>
+                <h3 class="font-display text-lg sm:text-xl font-bold text-ink">3. Новогоднее оформление, услуги и формат</h3>
+                <p class="text-sm text-muted mt-1">Отметьте нужные опции — стоимость обновится автоматически без двойных начислений.</p>
+              </div>
+
+              <div class="space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <p class="text-xs font-semibold uppercase tracking-wider text-forest">Новогоднее оформление</p>
+                  <span class="text-[11px] text-muted">Выберите один вариант</span>
+                </div>
+                <div id="decorCards" class="grid grid-cols-1 gap-3"></div>
+              </div>
+
+              <div class="space-y-3.5 pt-3 border-t border-line">
+                <p class="text-xs font-semibold uppercase tracking-wider text-forest">Дополнительные услуги</p>
+
+                <!-- Геленджик -->
+                <div id="addonGelendzhikCard" class="border border-line rounded-xl p-4 transition-colors">
+                  <div class="flex items-start justify-between gap-4">
+                    <div class="space-y-1">
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <span class="text-sm font-semibold text-ink">Замена фона на Геленджик</span>
+                        <span id="priceTagGelendzhik" class="text-xs font-semibold text-forest bg-champagne/60 px-2 py-0.5 rounded-md"></span>
+                      </div>
+                      <p class="text-xs text-muted leading-relaxed">Праздничная открытка на фоне узнаваемых мест Геленджика.</p>
+                    </div>
+                    <button type="button" id="toggleGelendzhik" role="switch" aria-checked="false" class="switch-btn relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-gray-200 transition-colors">
+                      <span class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow transition translate-x-0"></span>
+                    </button>
+                  </div>
+
+                  <div id="gelendzhikPanel" class="hidden mt-4 pt-4 border-t border-line space-y-3">
+                    <p class="text-xs font-medium text-ink">Выберите локацию (можно увеличить пример):</p>
+                    <div id="locationsGrid" class="grid grid-cols-2 gap-2.5"></div>
+                    <div>
+                      <label for="customLocationInput" class="block text-xs text-muted mb-1">Или укажите другую локацию / пожелание по фону (необязательно)</label>
+                      <input type="text" id="customLocationInput" placeholder="Например: вид с Маркотхского хребта или у Белой невесты" class="w-full px-3 py-2 text-xs sm:text-sm border border-line rounded-lg focus:outline-none focus:border-forest" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Оживление открытки -->
+                <div id="addonAnimationCard" class="border border-line rounded-xl p-4 transition-colors">
+                  <div class="flex items-start justify-between gap-4">
+                    <div class="space-y-1">
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <span class="text-sm font-semibold text-ink">Оживление открытки</span>
+                        <span id="priceTagAnimation" class="text-xs font-semibold text-forest bg-champagne/60 px-2 py-0.5 rounded-md"></span>
+                      </div>
+                      <p class="text-xs text-muted leading-relaxed">Превратим фотографию в короткое праздничное видео: лёгкое моргание, улыбки, естественные движения и мерцание гирлянд.</p>
+                    </div>
+                    <button type="button" id="toggleAnimation" role="switch" aria-checked="false" class="switch-btn relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-gray-200 transition-colors">
+                      <span class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow transition translate-x-0"></span>
+                    </button>
+                  </div>
+
+                  <div class="mt-3 flex items-center gap-3 p-2.5 rounded-lg bg-canvas border border-line">
+                    <div class="relative w-16 h-16 rounded-md overflow-hidden shrink-0 bg-forest/15 border border-line">
+                      <video
+                        src="images/example-alive.mp4"
+                        poster="images/hero-family-card.jpg"
+                        autoplay
+                        loop
+                        muted
+                        playsinline
+                        class="w-full h-full object-cover"
+                      ></video>
+                    </div>
+                    <div class="text-[11px] text-muted leading-snug space-y-1">
+                      <p>Сложность и естественность анимации зависят от исходной фотографии. Выполняется вручную после согласования.</p>
+                      <button type="button" id="previewAnimationExampleBtn" class="text-forest font-semibold underline">Посмотреть видео-пример</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Улучшение качества -->
+                <div id="addonEnhanceCard" class="border border-line rounded-xl p-4 transition-colors">
+                  <div class="flex items-start justify-between gap-4">
+                    <div class="space-y-1">
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <span id="enhanceLabelTitle" class="text-sm font-semibold text-ink">Улучшить качество и детализацию</span>
+                        <span id="priceTagEnhance" class="text-xs font-semibold text-forest bg-champagne/60 px-2 py-0.5 rounded-md"></span>
+                      </div>
+                      <p class="text-xs text-muted leading-relaxed">Дополнительная обработка изображения: повышение разрешения, улучшение чёткости и проработка мелких деталей. Рекомендуется для печати и крупных форматов.</p>
+                    </div>
+                    <button type="button" id="toggleEnhance" role="switch" aria-checked="false" class="switch-btn relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-gray-200 transition-colors">
+                      <span class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow transition translate-x-0"></span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ФОРМАТ РЕЗУЛЬТАТА -->
+              <div class="space-y-3 pt-3 border-t border-line">
+                <p class="text-xs font-semibold uppercase tracking-wider text-forest">Формат результата</p>
+                <div id="formatCards" class="space-y-2.5">
+                  <label class="format-option block border rounded-xl p-4 cursor-pointer transition-colors" data-format="digital">
+                    <div class="flex items-start justify-between gap-3">
+                      <div class="flex items-start gap-3">
+                        <input type="radio" name="outputFormat" value="digital" checked class="mt-0.5 accent-forest w-4 h-4" />
+                        <div>
+                          <span class="text-sm font-semibold text-ink block">Цифровая открытка</span>
+                          <span class="text-xs text-muted">Файл высокого качества для отправки в мессенджеры и соцсети</span>
+                        </div>
+                      </div>
+                      <span id="priceTagDigital" class="text-xs font-semibold text-muted shrink-0"></span>
+                    </div>
+                  </label>
+
+                  <label class="format-option block border border-line rounded-xl p-4 cursor-pointer transition-colors" data-format="print">
+                    <div class="flex items-start justify-between gap-3">
+                      <div class="flex items-start gap-3">
+                        <input type="radio" name="outputFormat" value="print" class="mt-0.5 accent-forest w-4 h-4" />
+                        <div>
+                          <span class="text-sm font-semibold text-ink block">Подготовка к печати (300 DPI)</span>
+                          <span class="text-xs text-muted">Подготовим файл в высоком разрешении с учётом требований типографии</span>
+                        </div>
+                      </div>
+                      <span id="priceTagPrint" class="text-xs font-semibold text-forest shrink-0"></span>
+                    </div>
+                  </label>
+
+                  <label class="format-option block border border-line rounded-xl p-4 cursor-pointer transition-colors" data-format="calendar">
+                    <div class="flex items-start justify-between gap-3">
+                      <div class="flex items-start gap-3">
+                        <input type="radio" name="outputFormat" value="calendar" class="mt-0.5 accent-forest w-4 h-4" />
+                        <div>
+                          <span class="text-sm font-semibold text-ink block">Календарь А3 на 2027 год</span>
+                          <span class="text-xs text-muted">Большой семейный портрет и календарная сетка на 2027 год. Вы получаете макет для печати. Физическая печать и доставка в стоимость не входят.</span>
+                        </div>
+                      </div>
+                      <span id="priceTagCalendar" class="text-xs font-semibold text-forest shrink-0"></span>
+                    </div>
+
+                    <div class="mt-3 pl-7 flex items-center gap-3">
+                      <div class="w-12 h-16 rounded border border-line bg-canvas overflow-hidden shrink-0">
+                        <img src="images/example-calendar-a3.jpg" alt="Пример календаря А3 на 2027 год" class="w-full h-full object-cover" onerror="this.style.display='none'" />
+                      </div>
+                      <div class="text-[11px] text-muted">
+                        Макет А3 (297×420 мм) с календарной сеткой 2027 года.
+                        <button type="button" id="previewCalendarExampleBtn" class="text-forest font-semibold underline ml-1">Посмотреть пример</button>
+                      </div>
+                    </div>
+                  </label>
+                </div>
+
+                <p class="text-[11px] text-muted bg-canvas border border-line rounded-lg px-3 py-2">
+                  Печатные макеты, видео-оживление и календари готовятся вручную с проверкой качества после оценки ваших фотографий.
+                </p>
+              </div>
+
+              <div class="pt-4 border-t border-line flex items-center justify-between gap-3">
+                <button type="button" data-prev-step="2" class="px-4 py-2.5 rounded-[10px] border border-line hover:border-gold text-sm font-medium text-ink transition-colors">
+                  ← Назад
+                </button>
+                <button type="button" data-next-step="4" class="btn-primary-spruce px-5 py-2.5 rounded-[10px] text-sm font-semibold">
+                  Далее: Персонализация →
+                </button>
+              </div>
+            </div>
+
+            <!-- ===== ШАГ 4 ===== -->
+            <div id="step-4" class="step-panel hidden workshop-card p-5 sm:p-6 space-y-5">
+              <div>
+                <h3 class="font-display text-lg sm:text-xl font-bold text-ink">4. Настроим открытку под вас</h3>
+                <p class="text-sm text-muted mt-1">Все поля на этом шаге необязательны — заполните только то, что важно.</p>
+              </div>
+
+              <div>
+                <p class="text-xs font-medium text-muted mb-2">Быстрый выбор поздравления (нажмите, чтобы подставить):</p>
+                <div id="greetingPresets" class="flex flex-wrap gap-2"></div>
+              </div>
+
+              <div>
+                <label for="greetingText" class="block text-xs font-medium text-ink mb-1.5">Текст поздравления</label>
+                <textarea id="greetingText" rows="2" placeholder="Например: С наступающим Новым 2027 годом! Мира и тепла вашему дому" class="w-full px-3.5 py-2.5 text-sm border border-line rounded-xl focus:outline-none focus:border-forest"></textarea>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="familySignature" class="block text-xs font-medium text-ink mb-1.5">Фамилия семьи / подпись на открытке</label>
+                  <input type="text" id="familySignature" placeholder="Например: от семьи Ивановых" class="w-full px-3.5 py-2.5 text-sm border border-line rounded-xl focus:outline-none focus:border-forest" />
+                </div>
+                <div>
+                  <label for="participantsNames" class="block text-xs font-medium text-ink mb-1.5">Имена участников</label>
+                  <input type="text" id="participantsNames" placeholder="Например: Анна, Дмитрий, Максим" class="w-full px-3.5 py-2.5 text-sm border border-line rounded-xl focus:outline-none focus:border-forest" />
+                </div>
+              </div>
+
+              <div>
+                <label for="placementWishes" class="block text-xs font-medium text-ink mb-1.5">Пожелания по расположению людей</label>
+                <input type="text" id="placementWishes" placeholder="Например: бабушка и дедушка в центре, дети впереди" class="w-full px-3.5 py-2.5 text-sm border border-line rounded-xl focus:outline-none focus:border-forest" />
+              </div>
+
+              <div>
+                <label for="designPreferences" class="block text-xs font-medium text-ink mb-1.5">Предпочтения по оформлению и комментарии</label>
+                <textarea id="designPreferences" rows="2" placeholder="Например: поясной портрет крупнее, спокойные тёплые оттенки" class="w-full px-3.5 py-2.5 text-sm border border-line rounded-xl focus:outline-none focus:border-forest"></textarea>
+              </div>
+
+              <div class="pt-4 border-t border-line flex items-center justify-between gap-3">
+                <button type="button" data-prev-step="3" class="px-4 py-2.5 rounded-[10px] border border-line hover:border-gold text-sm font-medium text-ink transition-colors">
+                  ← Назад
+                </button>
+                <button type="button" data-next-step="5" class="btn-primary-spruce px-5 py-2.5 rounded-[10px] text-sm font-semibold">
+                  Далее: Заявка →
+                </button>
+              </div>
+            </div>
+
+            <!-- ===== ШАГ 5 ===== -->
+            <div id="step-5" class="step-panel hidden workshop-card p-5 sm:p-6 space-y-5">
+              <div>
+                <h3 class="font-display text-lg sm:text-xl font-bold text-ink">5. Оформление заявки</h3>
+                <p class="text-sm text-muted mt-1">Проверьте параметры заказа и укажите контакты для связи.</p>
+              </div>
+
+              <div id="finalOrderSummaryBox" class="bg-canvas border border-line rounded-xl p-4 text-xs sm:text-sm space-y-1.5"></div>
+
+              <form id="orderForm" class="space-y-4" novalidate>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="clientName" class="block text-xs font-medium text-ink mb-1.5">Ваше имя *</label>
+                    <input type="text" id="clientName" required placeholder="Например, Анна" class="w-full px-3.5 py-2.5 text-sm border border-line rounded-xl focus:outline-none focus:border-forest" />
+                  </div>
+                  <div>
+                    <label for="clientContact" class="block text-xs font-medium text-ink mb-1.5">Telegram или телефон *</label>
+                    <input type="text" id="clientContact" required placeholder="@username или +7 999 000-00-00" class="w-full px-3.5 py-2.5 text-sm border border-line rounded-xl focus:outline-none focus:border-forest" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="orderSignature" class="block text-xs font-medium text-ink mb-1.5">Подпись на открытке <span class="text-muted font-normal">(необязательно)</span></label>
+                    <input type="text" id="orderSignature" placeholder="Синхронизируется с шагом 4" class="w-full px-3.5 py-2.5 text-sm border border-line rounded-xl focus:outline-none focus:border-forest" />
+                  </div>
+                  <div>
+                    <label for="desiredDeadline" class="block text-xs font-medium text-ink mb-1.5">Желаемый срок получения <span class="text-muted font-normal">(необязательно)</span></label>
+                    <input type="text" id="desiredDeadline" placeholder="Например, до 25 декабря" class="w-full px-3.5 py-2.5 text-sm border border-line rounded-xl focus:outline-none focus:border-forest" />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="orderComment" class="block text-xs font-medium text-ink mb-1.5">Комментарий к заказу <span class="text-muted font-normal">(необязательно)</span></label>
+                  <textarea id="orderComment" rows="2" placeholder="Любые уточнения по заказу" class="w-full px-3.5 py-2.5 text-sm border border-line rounded-xl focus:outline-none focus:border-forest"></textarea>
+                </div>
+
+                <div class="space-y-2.5 pt-1">
+                  <label class="flex items-start gap-2.5 cursor-pointer">
+                    <input type="checkbox" id="consentProcessing" required class="mt-0.5 accent-forest w-4 h-4 shrink-0" />
+                    <span class="text-xs text-ink leading-snug">
+                      Согласен(на) на обработку и использование загруженных фотографий для выполнения моего заказа *
+                    </span>
+                  </label>
+                  <label class="flex items-start gap-2.5 cursor-pointer">
+                    <input type="checkbox" id="consentPortfolio" class="mt-0.5 accent-forest w-4 h-4 shrink-0" />
+                    <span class="text-xs text-muted leading-snug">
+                      Разрешаю использовать готовую открытку в портфолио мастерской (необязательно)
+                    </span>
+                  </label>
+                </div>
+
+                <div id="orderFormError" class="hidden text-xs sm:text-sm text-red-700 bg-red-50 border border-red-200 rounded-xl px-4 py-3"></div>
+
+                <div class="pt-2 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                  <button type="button" data-prev-step="4" class="px-4 py-3 rounded-[10px] border border-line hover:border-gold text-sm font-medium text-ink transition-colors text-center">
+                    ← Назад
+                  </button>
+                  <button type="submit" class="btn-primary-spruce flex-1 sm:flex-none px-7 py-3.5 rounded-[10px] font-semibold text-sm sm:text-base shadow-sm">
+                    Отправить заявку
+                  </button>
+                </div>
+              </form>
+            </div>
+
+          </div>
+
+          <!-- ПРАВАЯ КОЛОНКА -->
+          <aside class="hidden lg:block lg:col-span-5 lg:sticky lg:top-24">
+            <div id="desktopPreviewContainer" class="workshop-card p-5 space-y-5"></div>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pb-2" aria-hidden="true">
+      <div class="festive-divider text-xs">✦</div>
+    </div>
+
+    <!-- ==================== 4. ПРИМЕРЫ РАБОТ ==================== -->
+    <section id="examples" class="py-12 sm:py-16 bg-surface border-y border-line">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="mb-8 max-w-2xl">
+          <p class="text-xs uppercase tracking-widest text-gold font-semibold mb-1.5">✦ Галерея возможностей</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink">Посмотрите, что может получиться</h2>
+          <p class="text-sm sm:text-base text-muted mt-2">
+            Демонстрационные примеры того, как обычные снимки превращаются в праздничную открытку, оживлённое видео или семейный календарь.
+          </p>
+        </div>
+
+        <div id="examplesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+        <div id="reviewsSection" class="hidden mt-14 pt-10 border-t border-line">
+          <h3 class="font-display text-xl sm:text-2xl font-bold text-ink mb-6">Отзывы клиентов</h3>
+          <div id="reviewsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. УСЛОВИЯ И ГАРАНТИИ ==================== -->
+    <section id="how-it-works" class="py-12 sm:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
+        <div>
+          <p class="text-xs uppercase tracking-widest text-gold font-semibold mb-1.5">✦ Процесс и условия</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink">Как проходит заказ</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-surface border border-line rounded-xl p-5 space-y-2">
+            <span class="inline-flex w-7 h-7 rounded-full bg-champagne/60 text-forest text-xs font-bold items-center justify-center border border-gold/40">1</span>
+            <h3 class="text-sm font-semibold text-ink">Вы отправляете фото</h3>
+            <p class="text-xs text-muted leading-relaxed">Выбираете сценарий, стиль оформления и отправляете заявку с фотографиями.</p>
+          </div>
+          <div class="bg-surface border border-line rounded-xl p-5 space-y-2">
+            <span class="inline-flex w-7 h-7 rounded-full bg-champagne/60 text-forest text-xs font-bold items-center justify-center border border-gold/40">2</span>
+            <h3 class="text-sm font-semibold text-ink">Оценка и подтверждение</h3>
+            <p class="text-xs text-muted leading-relaxed">Мы оцениваем исходные снимки и подтверждаем точную стоимость и сроки.</p>
+          </div>
+          <div class="bg-surface border border-line rounded-xl p-5 space-y-2">
+            <span class="inline-flex w-7 h-7 rounded-full bg-champagne/60 text-forest text-xs font-bold items-center justify-center border border-gold/40">3</span>
+            <h3 class="text-sm font-semibold text-ink">Создание и согласование</h3>
+            <p class="text-xs text-muted leading-relaxed">Создаём открытку и показываем вам предварительный результат на согласование.</p>
+          </div>
+          <div class="bg-surface border border-line rounded-xl p-5 space-y-2">
+            <span class="inline-flex w-7 h-7 rounded-full bg-champagne/60 text-forest text-xs font-bold items-center justify-center border border-gold/40">4</span>
+            <h3 class="text-sm font-semibold text-ink">Готовый результат</h3>
+            <p class="text-xs text-muted leading-relaxed">Вы получаете готовый файл в высоком качестве или выбранный формат.</p>
+          </div>
+        </div>
+
+        <div id="termsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-surface border-t border-line py-8 pb-24 lg:pb-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+      <span>© 2026–2027 «Новогодняя мастерская» • Открытки и календари • Геленджик</span>
+      <a href="#constructor" class="text-forest font-semibold hover:underline">Перейти к конструктору ↑</a>
+    </div>
+  </footer>
+
+  <!-- Мобильная нижняя панель -->
+  <div id="mobileStickyBar" class="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-surface/95 backdrop-blur-sm border-t border-line px-4 py-3 shadow-[0_-4px_16px_rgba(0,0,0,0.06)] transition-transform duration-200">
+    <div class="max-w-lg mx-auto flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <span class="text-[11px] text-muted block leading-tight">Предварительная стоимость</span>
+        <span id="mobileStickyPrice" class="text-base font-bold text-forest truncate block">250 ₽</span>
+      </div>
+      <button type="button" id="mobileStickyActionBtn" class="px-4 py-2.5 rounded-xl bg-forest hover:bg-forestDark text-white text-xs sm:text-sm font-semibold shrink-0">
+        Продолжить
+      </button>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div id="lightboxModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs" role="dialog" aria-modal="true">
+    <div class="modal-panel bg-surface border border-line rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl">
+      <div class="px-5 py-3.5 border-b border-line flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="px-2 py-0.5 rounded bg-champagne/60 text-forest text-[11px] font-semibold shrink-0">Пример оформления</span>
+          <h4 id="lightboxTitle" class="text-sm font-semibold text-ink truncate">Просмотр примера</h4>
+        </div>
+        <button type="button" id="closeLightboxBtn" aria-label="Закрыть" class="w-8 h-8 rounded-lg hover:bg-canvas flex items-center justify-center text-muted hover:text-ink">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="bg-canvas p-4 flex items-center justify-center max-h-[70vh] overflow-auto">
+        <img id="lightboxImg" src="" alt="" class="max-h-[62vh] w-auto rounded-xl object-contain border border-line" />
+        <video id="lightboxVideo" src="" controls autoplay loop playsinline class="hidden max-h-[62vh] w-auto rounded-xl object-contain border border-line bg-black"></video>
+        <div id="lightboxFallback" class="hidden py-14 px-6 text-center text-sm text-muted">
+          Файл примера пока не загружен в папку <code class="text-ink">images/</code>.
+        </div>
+      </div>
+      <div id="lightboxDesc" class="px-5 py-3 border-t border-line text-xs text-muted bg-surface"></div>
+    </div>
+  </div>
+
+  <!-- Модалка Telegram -->
+  <div id="telegramModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs" role="dialog" aria-modal="true">
+    <div class="modal-panel bg-surface border border-line rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="inline-block text-[11px] font-semibold text-forest bg-champagne/60 px-2.5 py-0.5 rounded-md mb-1.5">Передача в Telegram</span>
+          <h4 class="font-display text-lg font-bold text-ink">Текст заявки сформирован</h4>
+        </div>
+        <button type="button" id="closeTelegramModalBtn" aria-label="Закрыть" class="w-8 h-8 rounded-lg hover:bg-canvas flex items-center justify-center text-muted hover:text-ink">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <p class="text-xs sm:text-sm text-muted leading-relaxed">
+        Автоматическая отправка с сайта не подключена — нажмите кнопку ниже, чтобы открыть чат в Telegram (<strong class="text-ink" id="modalTgHandle">@voroncolour</strong>) с готовым текстом, и прикрепите выбранные фотографии к сообщению.
+      </p>
+
+      <textarea id="telegramMessagePreview" readonly rows="10" class="w-full text-xs font-mono bg-canvas border border-line rounded-xl p-3.5 text-ink focus:outline-none resize-none"></textarea>
+
+      <div id="copySuccessNote" class="hidden text-xs font-medium text-forest text-center bg-forestSoft rounded-lg py-2">
+        Текст заявки скопирован в буфер обмена
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+        <button type="button" id="copyTelegramTextBtn" class="py-2.5 px-4 rounded-xl border border-line hover:border-gold text-sm font-medium text-ink transition-colors">
+          Скопировать текст заявки
+        </button>
+        <a id="openTelegramBtn" href="#" target="_blank" rel="noopener noreferrer" class="py-2.5 px-4 rounded-xl bg-forest hover:bg-forestDark text-white text-sm font-semibold text-center transition-colors flex items-center justify-center gap-2">
+          <span>Открыть Telegram</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    const CONFIG = {
+      telegramUsername: 'voroncolour',
+
+      prices: {
+        baseCard: 250,
+        addPerson: 50,
+        gelendzhikBg: 50,
+        animation: 150,
+        printPrep: 150,
+        calendarA3: 900,
+        enhanceDetail: 100,
+        decorStandard: 0,
+        decorExtra: 100,
+        decorPremium: 200,
+        complexMergeTiers: [
+          { min: 2, max: 3, price: 300, label: '2–3 человека' },
+          { min: 4, max: 5, price: 500, label: '4–5 человек' },
+          { min: 6, max: 8, price: 700, label: '6–8 человек' },
+          { min: 9, max: Infinity, price: null, label: '9 и более человек' }
+        ]
+      },
+
+      decorOptions: [
+        {
+          id: 'standard',
+          priceKey: 'decorStandard',
+          title: 'Стандартный праздничный стиль',
+          desc: 'Обычные элементы выбранного новогоднего дизайна уже включены в базовую стоимость открытки.'
+        },
+        {
+          id: 'extra',
+          priceKey: 'decorExtra',
+          title: 'Дополнительный новогодний декор',
+          desc: 'Добавим праздничные детали: гирлянды, еловые ветви, игрушки, снежинки и подарки.'
+        },
+        {
+          id: 'premium',
+          priceKey: 'decorPremium',
+          title: 'Премиальное оформление',
+          desc: 'Создадим более сложную праздничную композицию с индивидуальным расположением декора и дополнительной проработкой окружения.'
+        }
+      ],
+
+      terms: [
+        {
+          title: 'Ориентировочные сроки',
+          text: 'Определяются при подтверждении заказа (обычно 1–2 дня).'
+        },
+        {
+          title: 'Порядок согласования',
+          text: 'Перед финальной выдачей вы видите превью и согласовываете макет.'
+        },
+        {
+          title: 'Условия внесения правок',
+          text: 'Условия и количество правок согласовываются до старта работы.'
+        },
+        {
+          title: 'Конфиденциальность фотографий',
+          text: 'Фотографии используются только для создания вашего заказа и не передаются третьим лицам.'
+        },
+        {
+          title: 'Публикация в портфолио',
+          text: 'Готовые работы публикуются только с вашего отдельного добровольного согласия в форме заявки.'
+        }
+      ],
+
+      styles: [
+        {
+          id: 'palace',
+          name: 'Императорский дворец',
+          desc: 'Бордовый бархат, позолота, тёплое сияние свечей и торжественная классика.',
+          image: 'images/style-palace.jpg',
+          fallbackBg: 'linear-gradient(135deg, #4A151B 0%, #7C5C2E 100%)'
+        },
+        {
+          id: 'chalet',
+          name: 'Уютное шале',
+          desc: 'Натуральное дерево, тёплый текстиль, мягкий диван и домашнее новогоднее тепло.',
+          image: 'images/style-chalet.jpg',
+          fallbackBg: 'linear-gradient(135deg, #5C3D28 0%, #8C6239 100%)'
+        },
+        {
+          id: 'interior',
+          name: 'Каминный зал',
+          desc: 'Глубокий изумрудный интерьер, камин, золотые акценты и элегантная банкетка.',
+          image: 'images/style-interior.jpg',
+          fallbackBg: 'linear-gradient(135deg, #173F32 0%, #2C5E4F 100%)'
+        },
+        {
+          id: 'forest',
+          name: 'Зимний лес',
+          desc: 'Заснеженный хвойный лес, деревянная скамья и тёплые огни гирлянд.',
+          image: 'images/style-forest.jpg',
+          fallbackBg: 'linear-gradient(135deg, #27445D 0%, #3A5A40 100%)'
+        },
+        {
+          id: 'fairytale',
+          name: 'Снежная сказка',
+          desc: 'Светлая морозная фотозона с заснеженными елями и мягким белым ковром.',
+          image: 'images/style-fairytale.jpg',
+          fallbackBg: 'linear-gradient(135deg, #6E8A9E 0%, #B8C9D4 100%)'
+        },
+        {
+          id: 'retro',
+          name: 'Советское ретро',
+          desc: 'Тёплая ностальгическая комната с ковром, торшером, телевизором и винтажной ёлкой.',
+          image: 'images/style-retro.jpg',
+          fallbackBg: 'linear-gradient(135deg, #6B2D26 0%, #9E6B43 100%)'
+        },
+        {
+          id: 'modern',
+          name: 'Современный дизайн',
+          desc: 'Стильная геометричная фотозона в красно-золотой гамме с декоративными ёлочками.',
+          image: 'images/style-modern.jpg',
+          fallbackBg: 'linear-gradient(135deg, #6B2420 0%, #B99A60 100%)'
+        }
+      ],
+
+      locations: [
+        { id: 'embankment', name: 'Набережная Геленджика', image: 'images/loc-embankment.jpg' },
+        { id: 'arch', name: 'Арка любви', image: 'images/loc-arch.jpg' },
+        { id: 'bay', name: 'Новогодняя бухта', image: 'images/loc-bay.jpg' },
+        { id: 'lighthouse', name: 'Маяк на Толстом мысе', image: 'images/loc-lighthouse.jpg' }
+      ],
+
+      greetingPresets: [
+        'С наступающим Новым 2027 годом!',
+        'С Новым годом и Рождеством! Мира, тепла и уюта вашему дому',
+        'Счастья, здоровья и душевных встреч в 2027 году!',
+        'С праздником! Пусть 2027 год принесёт радость и вдохновение'
+      ],
+
+      examples: [
+        {
+          title: 'Готовая семейная открытка 2027',
+          caption: 'Объединяем близких в одном кадре с тёплым праздничным декором и именной лентой.',
+          image: 'images/hero-family-card.jpg'
+        },
+        {
+          title: 'Семейный календарь А3 на 2027 год',
+          caption: 'Крупный семейный портрет сверху и аккуратная русская календарная сетка на весь год.',
+          image: 'images/example-calendar-a3.jpg'
+        },
+        {
+          title: 'Оживление семейной открытки (видео)',
+          caption: 'Короткое живое видео с естественными улыбками, движениями и праздничной атмосферой.',
+          image: 'images/example-alive.mp4',
+          poster: 'images/hero-family-card.jpg',
+          isVideo: true
+        },
+        {
+          title: 'Фотозона «Императорский дворец»',
+          caption: 'Бордовый бархат, свечи и торжественное оформление для большого семейного портрета.',
+          image: 'images/style-palace.jpg'
+        },
+        {
+          title: 'Фотозона «Советское ретро»',
+          caption: 'Атмосфера тёплого семейного Нового года с винтажными деталями и ковром.',
+          image: 'images/style-retro.jpg'
+        },
+        {
+          title: 'Фотозона «Снежная сказка»',
+          caption: 'Нежная зимняя композиция со снежным лесом, елями и мягким светом.',
+          image: 'images/style-fairytale.jpg'
+        }
+      ],
+
+      reviews: []
+    };
+
+    const SCENARIOS = [
+      {
+        id: 'group',
+        title: 'У меня есть общее фото',
+        desc: 'Загрузите готовую фотографию семьи или компании. Мы добавим праздничное оформление и подготовим открытку.'
+      },
+      {
+        id: 'merge',
+        title: 'Объединение семьи из разных фотографий',
+        desc: 'Подходит, если вы хотите собрать общую семейную фотографию из отдельных портретов. Стоимость зависит от количества участников. При сложных исходных фотографиях итоговая цена согласовывается отдельно.'
+      },
+      {
+        id: 'add_person',
+        title: 'Добавить человека к готовому фото',
+        desc: 'У вас уже есть общее фото, но кого-то не хватает? Добавим человека с отдельной фотографии.'
+      }
+    ];
+
+    const STEPS_META = [
+      { num: 1, short: 'Сценарий и фото' },
+      { num: 2, short: 'Стиль' },
+      { num: 3, short: 'Услуги и формат' },
+      { num: 4, short: 'Персонализация' },
+      { num: 5, short: 'Заявка' }
+    ];
+
+    const MAX_FILE_SIZE_MB = 25;
+    const ALLOWED_EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp', 'heic', 'heif'];
+
+    const state = {
+      currentStep: 1,
+      scenario: null,
+      mergeCount: 2,
+      addPeopleCount: 1,
+      mainPhoto: null,
+      peoplePhotos: [],
+      styleId: 'palace',
+      decorId: 'standard',
+      gelendzhikEnabled: false,
+      gelendzhikLocationId: 'embankment',
+      customLocation: '',
+      animationEnabled: false,
+      enhanceDetailEnabled: false,
+      outputFormat: 'digital',
+      greetingText: '',
+      familySignature: '',
+      participantsNames: '',
+      placementWishes: '',
+      designPreferences: '',
+      clientName: '',
+      clientContact: '',
+      desiredDeadline: '',
+      orderComment: '',
+      consentProcessing: false,
+      consentPortfolio: false
+    };
+
+    function formatRub(amount) {
+      return Number(amount).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getSelectedStyle() {
+      return CONFIG.styles.find(s => s.id === state.styleId) || CONFIG.styles[0];
+    }
+
+    function getSelectedDecor() {
+      return CONFIG.decorOptions.find(d => d.id === state.decorId) || CONFIG.decorOptions[0];
+    }
+
+    function getSelectedLocation() {
+      return CONFIG.locations.find(l => l.id === state.gelendzhikLocationId) || CONFIG.locations[0];
+    }
+
+    function getScenarioMeta() {
+      return SCENARIOS.find(s => s.id === state.scenario) || null;
+    }
+
+    function getMergeTier(count) {
+      const safeCount = Math.max(2, Number(count) || 2);
+      return CONFIG.prices.complexMergeTiers.find(t => safeCount >= t.min && safeCount <= t.max)
+        || CONFIG.prices.complexMergeTiers[CONFIG.prices.complexMergeTiers.length - 1];
+    }
+
+    function getUploadedFilesList() {
+      const list = [];
+      if ((state.scenario === 'group' || state.scenario === 'add_person') && state.mainPhoto) {
+        list.push({
+          role: 'Основное фото',
+          fileName: state.mainPhoto.fileName,
+          previewUrl: state.mainPhoto.previewUrl,
+          isHeic: state.mainPhoto.isHeic,
+          personName: '',
+          comment: state.mainPhoto.comment
+        });
+      }
+      if (state.scenario === 'merge' || state.scenario === 'add_person') {
+        state.peoplePhotos.forEach((p, idx) => {
+          if (!p.fileName) return;
+          list.push({
+            role: state.scenario === 'merge' ? `Участник ${idx + 1}` : `Доп. участник ${idx + 1}`,
+            fileName: p.fileName,
+            previewUrl: p.previewUrl,
+            isHeic: p.isHeic,
+            personName: p.personName,
+            comment: p.comment
+          });
+        });
+      }
+      return list;
+    }
+
+    function getParticipantSummary() {
+      if (state.scenario === 'group') {
+        return state.mainPhoto ? 'Общее фото (1 файл)' : 'Общее фото';
+      }
+      if (state.scenario === 'merge') {
+        const uploaded = state.peoplePhotos.filter(p => p.fileName).length;
+        const count = Math.max(state.mergeCount, uploaded);
+        return `${count} чел. (объединение из разных фото)`;
+      }
+      if (state.scenario === 'add_person') {
+        const uploaded = state.peoplePhotos.filter(p => p.fileName).length;
+        const count = Math.max(state.addPeopleCount, uploaded, 1);
+        return `Общее фото + ${count} чел.`;
+      }
+      return 'Сценарий не выбран';
+    }
+
+    function calculatePricing() {
+      const P = CONFIG.prices;
+      const lines = [
+        {
+          label: `Базовая цифровая открытка (${getSelectedStyle().name})`,
+          amount: P.baseCard,
+          isIndividual: false
+        }
+      ];
+
+      let numericTotal = P.baseCard;
+      let needsIndividual = false;
+      let mergeTierUsed = null;
+
+      if (state.scenario === 'merge') {
+        const uploadedCount = state.peoplePhotos.filter(p => p.fileName).length;
+        const effectiveCount = Math.max(state.mergeCount, uploadedCount, 2);
+        const tier = getMergeTier(effectiveCount);
+        mergeTierUsed = tier;
+
+        if (tier.price === null) {
+          lines.push({
+            label: `Объединение семьи (${tier.label})`,
+            amount: null,
+            isIndividual: true
+          });
+          needsIndividual = true;
+        } else {
+          lines.push({
+            label: `Объединение семьи (${tier.label})`,
+            amount: tier.price,
+            isIndividual: false
+          });
+          numericTotal += tier.price;
+        }
+      } else if (state.scenario === 'add_person') {
+        const uploadedCount = state.peoplePhotos.filter(p => p.fileName).length;
+        const extraCount = Math.max(state.addPeopleCount, uploadedCount, 1);
+        const addCost = extraCount * P.addPerson;
+        lines.push({
+          label: `Добавление человека к фото (${extraCount} × ${formatRub(P.addPerson)})`,
+          amount: addCost,
+          isIndividual: false
+        });
+        numericTotal += addCost;
+      }
+
+      const decor = getSelectedDecor();
+      const decorPrice = P[decor.priceKey] || 0;
+      if (decorPrice > 0) {
+        lines.push({
+          label: decor.title,
+          amount: decorPrice,
+          isIndividual: false
+        });
+        numericTotal += decorPrice;
+      }
+
+      if (state.gelendzhikEnabled) {
+        const locName = state.customLocation.trim() || getSelectedLocation().name;
+        lines.push({
+          label: `Фон: Геленджик (${locName})`,
+          amount: P.gelendzhikBg,
+          isIndividual: false
+        });
+        numericTotal += P.gelendzhikBg;
+      }
+
+      if (state.animationEnabled) {
+        lines.push({
+          label: 'Оживление открытки (видео)',
+          amount: P.animation,
+          isIndividual: false
+        });
+        numericTotal += P.animation;
+      }
+
+      if (state.enhanceDetailEnabled) {
+        lines.push({
+          label: 'Улучшение качества и детализации',
+          amount: P.enhanceDetail,
+          isIndividual: false
+        });
+        numericTotal += P.enhanceDetail;
+      }
+
+      if (state.outputFormat === 'print') {
+        lines.push({
+          label: 'Подготовка файла к печати (300 DPI)',
+          amount: P.printPrep,
+          isIndividual: false
+        });
+        numericTotal += P.printPrep;
+      } else if (state.outputFormat === 'calendar') {
+        lines.push({
+          label: 'Календарь А3 на 2027 год',
+          amount: P.calendarA3,
+          isIndividual: false
+        });
+        numericTotal += P.calendarA3;
+      }
+
+      const totalDisplay = needsIndividual
+        ? `от ${formatRub(numericTotal)} + инд. расчёт`
+        : formatRub(numericTotal);
+
+      return { lines, numericTotal, needsIndividual, totalDisplay, mergeTierUsed };
+    }
+
+    function validateAndReadFile(file, onSuccess, onError) {
+      if (!file) return;
+      const ext = (file.name.split('.').pop() || '').toLowerCase();
+      const isHeic = ext === 'heic' || ext === 'heif' || file.type === 'image/heic' || file.type === 'image/heif';
+      const isAllowed = ALLOWED_EXTENSIONS.includes(ext) || file.type.startsWith('image/');
+
+      if (!isAllowed) {
+        onError(`Файл «${file.name}» не поддерживается. Пожалуйста, загрузите фотографию в формате JPG, PNG, WEBP или HEIC.`);
+        return;
+      }
+
+      if (file.size > MAX_FILE_SIZE_MB * 1024 * 1024) {
+        onError(`Файл «${file.name}» слишком большой (более ${MAX_FILE_SIZE_MB} МБ). Уменьшите размер или пришлите оригинал напрямую в Telegram.`);
+        return;
+      }
+
+      if (isHeic) {
+        onSuccess({ fileName: file.name, previewUrl: null, isHeic: true });
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = (e) => onSuccess({ fileName: file.name, previewUrl: e.target.result, isHeic: false });
+      reader.onerror = () => onError(`Не удалось прочитать файл «${file.name}». Попробуйте выбрать другое изображение.`);
+      reader.readAsDataURL(file);
+    }
+
+    function showStep1Error(msg) {
+      const box = document.getElementById('step1Error');
+      if (!msg) {
+        box.classList.add('hidden');
+        box.textContent = '';
+      } else {
+        box.textContent = msg;
+        box.classList.remove('hidden');
+      }
+    }
+
+    function goToStep(stepNum) {
+      state.currentStep = stepNum;
+      document.querySelectorAll('.step-panel').forEach((panel) => {
+        panel.classList.toggle('hidden', panel.id !== `step-${stepNum}`);
+      });
+      renderStepNav();
+      if (stepNum === 5) renderFinalOrderSummary();
+      updateAllViews();
+
+      const constructorEl = document.getElementById('constructor');
+      if (constructorEl && window.scrollY > constructorEl.offsetTop + 120) {
+        constructorEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function renderStepNav() {
+      const nav = document.getElementById('stepNav');
+      nav.innerHTML = STEPS_META.map(s => {
+        const isActive = state.currentStep === s.num;
+        const isDone = state.currentStep > s.num;
+        return `
+          <button
+            type="button"
+            onclick="goToStep(${s.num})"
+            class="flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium transition-colors text-left ${
+              isActive
+                ? 'bg-forest text-white shadow-2xs'
+                : isDone
+                  ? 'bg-champagne/55 text-forest hover:bg-champagne/80'
+                  : 'text-muted hover:bg-canvas hover:text-ink'
+            }"
+          >
+            <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold shrink-0 ${
+              isActive ? 'bg-gold text-forestDark' : isDone ? 'bg-forest text-white' : 'bg-canvas border border-line text-muted'
+            }">${isDone ? '✓' : s.num}</span>
+            <span class="whitespace-nowrap">${s.short}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderScenarios() {
+      const container = document.getElementById('scenarioCards');
+      container.innerHTML = SCENARIOS.map(sc => {
+        const selected = state.scenario === sc.id;
+        let badge = 'Входит в базу';
+        if (sc.id === 'merge') badge = `от +${formatRub(CONFIG.prices.complexMergeTiers[0].price)}`;
+        if (sc.id === 'add_person') badge = `+${formatRub(CONFIG.prices.addPerson)} / чел.`;
+
+        return `
+          <button
+            type="button"
+            onclick="selectScenario('${sc.id}')"
+            class="w-full text-left p-4 rounded-xl border transition-all flex items-start gap-3.5 ${
+              selected
+                ? 'border-forest bg-forestSoft/60 ring-1 ring-forest'
+                : 'border-line bg-surface hover:border-gold'
+            }"
+          >
+            <span class="mt-0.5 w-4 h-4 rounded-full border flex items-center justify-center shrink-0 ${
+              selected ? 'border-forest bg-forest' : 'border-gray-300 bg-white'
+            }">
+              ${selected ? '<span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>' : ''}
+            </span>
+            <div class="space-y-1 flex-1">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="text-sm font-semibold text-ink">${sc.title}</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md ${
+                  selected ? 'bg-forest text-champagne' : 'bg-champagne/55 text-forest'
+                }">${badge}</span>
+              </div>
+              <div class="text-xs text-muted leading-relaxed">${sc.desc}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectScenario(scenarioId) {
+      state.scenario = scenarioId;
+      showStep1Error('');
+      if (scenarioId === 'merge' && state.peoplePhotos.length < 2) {
+        while (state.peoplePhotos.length < 2) state.peoplePhotos.push(createEmptyPersonSlot());
+      } else if (scenarioId === 'add_person' && state.peoplePhotos.length === 0) {
+        state.peoplePhotos.push(createEmptyPersonSlot());
+      }
+      renderScenarios();
+      renderUploadWorkspace();
+      updateAllViews();
+    }
+
+    function createEmptyPersonSlot() {
+      return {
+        id: 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        fileName: null,
+        previewUrl: null,
+        isHeic: false,
+        personName: '',
+        comment: ''
+      };
+    }
+
+    function setMergeCount(newCount) {
+      const uploaded = state.peoplePhotos.filter(p => p.fileName).length;
+      state.mergeCount = Math.max(2, uploaded, Number(newCount) || 2);
+      renderUploadWorkspace();
+      updateAllViews();
+    }
+
+    function setAddPeopleCount(newCount) {
+      const uploaded = state.peoplePhotos.filter(p => p.fileName).length;
+      state.addPeopleCount = Math.max(1, uploaded, Number(newCount) || 1);
+      renderUploadWorkspace();
+      updateAllViews();
+    }
+
+    function renderUploadWorkspace() {
+      const ws = document.getElementById('uploadWorkspace');
+      if (!state.scenario) {
+        ws.classList.add('hidden');
+        ws.innerHTML = '';
+        return;
+      }
+      ws.classList.remove('hidden');
+
+      let html = '';
+
+      if (state.scenario === 'group' || state.scenario === 'add_person') {
+        const mp = state.mainPhoto;
+        html += `
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="text-sm font-semibold text-ink">Основная групповая фотография</h4>
+              <span class="text-[11px] text-muted">JPG, PNG, WEBP, HEIC</span>
+            </div>
+            ${mp ? `
+              <div class="border border-line rounded-xl p-3.5 bg-canvas space-y-3">
+                <div class="flex items-start gap-3.5">
+                  ${mp.previewUrl
+                    ? `<img src="${mp.previewUrl}" alt="Основное фото" class="w-16 h-16 rounded-lg object-cover border border-line shrink-0" />`
+                    : `<div class="w-16 h-16 rounded-lg bg-forestSoft border border-forest/20 flex flex-col items-center justify-center text-forest text-[10px] font-bold shrink-0 text-center px-1">HEIC<br/>файл</div>`
+                  }
+                  <div class="min-w-0 flex-1">
+                    <p class="text-sm font-medium text-ink truncate">${escapeHtml(mp.fileName)}</p>
+                    ${mp.isHeic
+                      ? `<p class="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-md px-2 py-1 mt-1">Браузер не показывает превью HEIC. Файл добавлен в заявку — прикрепите его в Telegram.</p>`
+                      : `<p class="text-xs text-forest mt-0.5">Фотография загружена</p>`
+                    }
+                    <div class="flex items-center gap-3 mt-2">
+                      <label class="text-xs font-medium text-ink underline cursor-pointer">
+                        Заменить
+                        <input type="file" accept=".jpg,.jpeg,.png,.webp,.heic,.heif,image/*" class="hidden" onchange="onMainPhotoSelected(this)" />
+                      </label>
+                      <button type="button" onclick="removeMainPhoto()" class="text-xs font-medium text-red-600 hover:underline">Удалить</button>
+                    </div>
+                  </div>
+                </div>
+                <input
+                  type="text"
+                  value="${escapeHtml(mp.comment)}"
+                  oninput="state.mainPhoto.comment = this.value"
+                  placeholder="Комментарий к фото (необязательно)"
+                  class="w-full px-3 py-2 text-xs bg-surface border border-line rounded-lg focus:outline-none focus:border-forest"
+                />
+              </div>
+            ` : `
+              <label class="block border-2 border-dashed border-line hover:border-gold rounded-xl p-6 text-center cursor-pointer bg-canvas/70 transition-colors">
+                <input type="file" accept=".jpg,.jpeg,.png,.webp,.heic,.heif,image/*" class="hidden" onchange="onMainPhotoSelected(this)" />
+                <div class="w-10 h-10 mx-auto rounded-full bg-surface border border-line flex items-center justify-center text-forest mb-2">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+                  </svg>
+                </div>
+                <p class="text-sm font-medium text-ink">Нажмите, чтобы выбрать общую фотографию</p>
+                <p class="text-xs text-muted mt-1">Желательно чёткое фото при хорошем освещении, чтобы лица были хорошо видны</p>
+              </label>
+            `}
+          </div>
+        `;
+      }
+
+      if (state.scenario === 'merge') {
+        const uploadedCount = state.peoplePhotos.filter(p => p.fileName).length;
+        const effectiveCount = Math.max(state.mergeCount, uploadedCount, 2);
+        const activeTier = getMergeTier(effectiveCount);
+
+        html += `
+          <div class="space-y-4">
+            <div class="p-4 rounded-xl bg-canvas border border-gold/40 space-y-3">
+              <div class="flex items-center justify-between gap-3 flex-wrap">
+                <div>
+                  <h4 class="text-sm font-semibold text-ink">Сколько всего человек объединяем?</h4>
+                  <p class="text-[11px] text-muted mt-0.5">Тариф сложного объединения заменяет доплату за простое добавление.</p>
+                </div>
+                <div class="inline-flex items-center gap-2 bg-surface border border-line rounded-lg p-1">
+                  <button type="button" onclick="setMergeCount(${effectiveCount - 1})" class="w-8 h-8 rounded-md hover:bg-canvas text-ink font-bold flex items-center justify-center">−</button>
+                  <span class="w-8 text-center text-sm font-bold text-forest">${effectiveCount}</span>
+                  <button type="button" onclick="setMergeCount(${effectiveCount + 1})" class="w-8 h-8 rounded-md hover:bg-canvas text-ink font-bold flex items-center justify-center">+</button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                ${CONFIG.prices.complexMergeTiers.map(t => {
+                  const isCurrent = activeTier.label === t.label;
+                  const targetCount = t.min;
+                  return `
+                    <button
+                      type="button"
+                      onclick="setMergeCount(${targetCount})"
+                      class="p-2 rounded-lg border text-left transition-colors ${
+                        isCurrent ? 'border-forest bg-forest text-white' : 'border-line bg-surface hover:border-gold text-ink'
+                      }"
+                    >
+                      <span class="block text-[11px] ${isCurrent ? 'text-champagne' : 'text-muted'}">${t.label}</span>
+                      <span class="block text-xs font-bold mt-0.5">${t.price === null ? 'Индивидуально' : '+' + formatRub(t.price)}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              ${activeTier.price === null ? `
+                <div class="text-xs font-medium text-forest bg-champagne/55 border border-gold/50 rounded-lg px-3 py-2">
+                  Стоимость объединения рассчитывается индивидуально. В заявке будет отмечено, что требуется подтверждение цены.
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      if (state.scenario === 'add_person') {
+        const uploadedCount = state.peoplePhotos.filter(p => p.fileName).length;
+        const effectiveAdd = Math.max(state.addPeopleCount, uploadedCount, 1);
+        html += `
+          <div class="p-4 rounded-xl bg-canvas border border-line flex items-center justify-between gap-3 flex-wrap">
+            <div>
+              <h4 class="text-sm font-semibold text-ink">Сколько человек добавить к общему фото?</h4>
+              <p class="text-[11px] text-muted mt-0.5">+${formatRub(CONFIG.prices.addPerson)} за каждого добавленного человека</p>
+            </div>
+            <div class="inline-flex items-center gap-2 bg-surface border border-line rounded-lg p-1">
+              <button type="button" onclick="setAddPeopleCount(${effectiveAdd - 1})" class="w-8 h-8 rounded-md hover:bg-canvas text-ink font-bold flex items-center justify-center">−</button>
+              <span class="w-8 text-center text-sm font-bold text-forest">${effectiveAdd}</span>
+              <button type="button" onclick="setAddPeopleCount(${effectiveAdd + 1})" class="w-8 h-8 rounded-md hover:bg-canvas text-ink font-bold flex items-center justify-center">+</button>
+            </div>
+          </div>
+        `;
+      }
+
+      if (state.scenario === 'merge' || state.scenario === 'add_person') {
+        const uploadedCount = state.peoplePhotos.filter(p => p.fileName).length;
+        const heading = state.scenario === 'merge'
+          ? 'Портреты участников для объединения'
+          : 'Портреты добавляемых участников';
+
+        html += `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <h4 class="text-sm font-semibold text-ink">${heading}</h4>
+              <span class="text-xs font-semibold text-forest bg-champagne/60 px-2.5 py-0.5 rounded-full">
+                Загружено фото: ${uploadedCount}
+              </span>
+            </div>
+
+            <div class="space-y-3">
+              ${state.peoplePhotos.map((p, idx) => `
+                <div class="border border-line rounded-xl p-3.5 bg-canvas space-y-3">
+                  <div class="flex items-start gap-3 min-w-0">
+                    ${p.fileName
+                      ? (p.previewUrl
+                          ? `<img src="${p.previewUrl}" alt="Фото участника" class="w-14 h-14 rounded-lg object-cover border border-line shrink-0" />`
+                          : `<div class="w-14 h-14 rounded-lg bg-forestSoft border border-forest/20 flex flex-col items-center justify-center text-forest text-[10px] font-bold shrink-0 text-center">HEIC</div>`
+                        )
+                      : `<label class="w-14 h-14 rounded-lg border-2 border-dashed border-line hover:border-gold bg-surface flex items-center justify-center text-forest cursor-pointer shrink-0">
+                           <input type="file" accept=".jpg,.jpeg,.png,.webp,.heic,.heif,image/*" class="hidden" onchange="onPersonPhotoSelected('${p.id}', this)" />
+                           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+                         </label>`
+                    }
+                    <div class="min-w-0 flex-1">
+                      <div class="text-xs font-semibold text-ink truncate">
+                        ${p.fileName ? escapeHtml(p.fileName) : `Фотография участника ${idx + 1}`}
+                      </div>
+                      <p class="text-[11px] text-muted mt-0.5">
+                        ${p.isHeic
+                          ? 'HEIC-файл добавлен (превью недоступно в браузере — прикрепите оригинал в Telegram).'
+                          : 'Желательно чёткое фото анфас при хорошем освещении.'}
+                      </p>
+                      <div class="flex items-center gap-3 mt-1.5">
+                        <label class="text-xs font-medium text-forest underline cursor-pointer">
+                          ${p.fileName ? 'Заменить фото' : 'Загрузить фото'}
+                          <input type="file" accept=".jpg,.jpeg,.png,.webp,.heic,.heif,image/*" class="hidden" onchange="onPersonPhotoSelected('${p.id}', this)" />
+                        </label>
+                        ${state.peoplePhotos.length > 1 || p.fileName
+                          ? `<button type="button" onclick="removePersonSlot('${p.id}')" class="text-xs font-medium text-red-600 hover:underline">Удалить</button>`
+                          : ''
+                        }
+                      </div>
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <input
+                      type="text"
+                      value="${escapeHtml(p.personName)}"
+                      oninput="updatePersonField('${p.id}', 'personName', this.value)"
+                      placeholder="Имя человека (необязательно)"
+                      class="w-full px-3 py-2 text-xs bg-surface border border-line rounded-lg focus:outline-none focus:border-forest"
+                    />
+                    <input
+                      type="text"
+                      value="${escapeHtml(p.comment)}"
+                      oninput="updatePersonField('${p.id}', 'comment', this.value)"
+                      placeholder="Комментарий (необязательно)"
+                      class="w-full px-3 py-2 text-xs bg-surface border border-line rounded-lg focus:outline-none focus:border-forest"
+                    />
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <button
+              type="button"
+              onclick="addPersonSlot()"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-line hover:border-gold bg-surface text-xs sm:text-sm font-medium text-ink hover:text-forest transition-colors"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+              </svg>
+              Добавить ещё фотографию
+            </button>
+          </div>
+        `;
+      }
+
+      ws.innerHTML = html;
+    }
+
+    function onMainPhotoSelected(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      showStep1Error('');
+      validateAndReadFile(
+        file,
+        (data) => {
+          state.mainPhoto = {
+            id: 'main_' + Date.now(),
+            fileName: data.fileName,
+            previewUrl: data.previewUrl,
+            isHeic: data.isHeic,
+            comment: state.mainPhoto ? state.mainPhoto.comment : ''
+          };
+          renderUploadWorkspace();
+          updateAllViews();
+        },
+        (err) => showStep1Error(err)
+      );
+      input.value = '';
+    }
+
+    function removeMainPhoto() {
+      state.mainPhoto = null;
+      renderUploadWorkspace();
+      updateAllViews();
+    }
+
+    function onPersonPhotoSelected(slotId, input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      showStep1Error('');
+      validateAndReadFile(
+        file,
+        (data) => {
+          const slot = state.peoplePhotos.find(p => p.id === slotId);
+          if (slot) {
+            slot.fileName = data.fileName;
+            slot.previewUrl = data.previewUrl;
+            slot.isHeic = data.isHeic;
+          }
+          const uploadedCount = state.peoplePhotos.filter(p => p.fileName).length;
+          if (state.scenario === 'merge' && uploadedCount > state.mergeCount) {
+            state.mergeCount = uploadedCount;
+          }
+          if (state.scenario === 'add_person' && uploadedCount > state.addPeopleCount) {
+            state.addPeopleCount = uploadedCount;
+          }
+          renderUploadWorkspace();
+          updateAllViews();
+        },
+        (err) => showStep1Error(err)
+      );
+      input.value = '';
+    }
+
+    function addPersonSlot() {
+      state.peoplePhotos.push(createEmptyPersonSlot());
+      renderUploadWorkspace();
+      updateAllViews();
+    }
+
+    function removePersonSlot(slotId) {
+      if (state.peoplePhotos.length === 1) {
+        state.peoplePhotos[0] = createEmptyPersonSlot();
+      } else {
+        state.peoplePhotos = state.peoplePhotos.filter(p => p.id !== slotId);
+      }
+      renderUploadWorkspace();
+      updateAllViews();
+    }
+
+    function updatePersonField(slotId, field, value) {
+      const slot = state.peoplePhotos.find(p => p.id === slotId);
+      if (slot) slot[field] = value;
+    }
+
+    function renderStylesGallery() {
+      const container = document.getElementById('stylesGallery');
+      container.innerHTML = CONFIG.styles.map((st, idx) => {
+        const selected = state.styleId === st.id;
+        return `
+          <div
+            data-style-id="${escapeHtml(st.id)}"
+            class="style-card group cursor-pointer rounded-xl border overflow-hidden flex flex-col bg-surface transition-all ${
+              selected ? 'border-forest ring-1 ring-forest shadow-xs' : 'border-line hover:border-gold'
+            }"
+          >
+            <div class="relative aspect-[4/3] overflow-hidden" style="background: ${st.fallbackBg};">
+              <img src="${st.image}" alt="${escapeHtml(st.name)}" class="w-full h-full object-cover" onerror="this.style.display='none'" />
+              <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-black/55 backdrop-blur-xs text-white text-[10px] font-medium">
+                Пример оформления
+              </span>
+              ${selected ? `
+                <span class="absolute top-2 right-2 w-6 h-6 rounded-full bg-forest text-champagne border border-gold flex items-center justify-center text-xs font-bold shadow">
+                  ✓
+                </span>
+              ` : ''}
+              <button
+                type="button"
+                data-zoom-style-idx="${idx}"
+                class="zoom-style-btn absolute bottom-2 right-2 px-2.5 py-1 rounded-md bg-white/90 hover:bg-white text-ink text-[11px] font-medium shadow-xs transition-colors"
+              >
+                Увеличить
+              </button>
+            </div>
+            <div class="p-3.5 flex-1 flex flex-col justify-between">
+              <div>
+                <h4 class="text-sm font-semibold text-ink">${escapeHtml(st.name)}</h4>
+                <p class="text-xs text-muted mt-1 leading-snug">${escapeHtml(st.desc)}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.style-card').forEach(card => {
+        card.addEventListener('click', () => {
+          selectStyle(card.dataset.styleId);
+        });
+      });
+
+      container.querySelectorAll('.zoom-style-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const st = CONFIG.styles[Number(btn.dataset.zoomStyleIdx)];
+          if (st) openLightbox(st.image, st.name, st.desc, false);
+        });
+      });
+    }
+
+    function selectStyle(styleId) {
+      state.styleId = styleId;
+      renderStylesGallery();
+      updateAllViews();
+    }
+
+    function renderDecorCards() {
+      const container = document.getElementById('decorCards');
+      container.innerHTML = CONFIG.decorOptions.map(opt => {
+        const selected = state.decorId === opt.id;
+        const price = CONFIG.prices[opt.priceKey] || 0;
+        const priceLabel = price === 0 ? 'Включено в базу' : `+${formatRub(price)}`;
+
+        return `
+          <label
+            onclick="selectDecor('${opt.id}')"
+            class="block cursor-pointer rounded-xl border p-4 transition-all ${
+              selected
+                ? 'border-forest bg-forestSoft/55 ring-1 ring-forest'
+                : 'border-line bg-surface hover:border-gold'
+            }"
+          >
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-start gap-3">
+                <input
+                  type="radio"
+                  name="decorOption"
+                  value="${opt.id}"
+                  ${selected ? 'checked' : ''}
+                  class="mt-0.5 accent-forest w-4 h-4 shrink-0"
+                />
+                <div class="space-y-1">
+                  <span class="text-sm font-semibold text-ink block">${escapeHtml(opt.title)}</span>
+                  <span class="text-xs text-muted leading-relaxed block">${escapeHtml(opt.desc)}</span>
+                </div>
+              </div>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded-md shrink-0 ${
+                price === 0 ? 'bg-canvas text-muted border border-line' : 'bg-champagne/65 text-forest'
+              }">${priceLabel}</span>
+            </div>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function selectDecor(decorId) {
+      state.decorId = decorId;
+      renderDecorCards();
+      updateAllViews();
+    }
+
+    function renderLocationsGrid() {
+      const grid = document.getElementById('locationsGrid');
+      grid.innerHTML = CONFIG.locations.map((loc, idx) => {
+        const selected = state.gelendzhikLocationId === loc.id;
+        return `
+          <div
+            data-loc-id="${escapeHtml(loc.id)}"
+            class="loc-card cursor-pointer rounded-lg border overflow-hidden transition-all ${
+              selected ? 'border-forest ring-1 ring-forest bg-forestSoft/40' : 'border-line bg-surface hover:border-gold'
+            }"
+          >
+            <div class="relative aspect-[16/10] bg-forest/15 overflow-hidden">
+              <img src="${loc.image}" alt="${escapeHtml(loc.name)}" class="w-full h-full object-cover" onerror="this.style.display='none'" />
+              <button
+                type="button"
+                data-zoom-loc-idx="${idx}"
+                class="zoom-loc-btn absolute bottom-1.5 right-1.5 px-2 py-0.5 rounded bg-white/90 text-ink text-[10px] font-medium"
+              >
+                Увеличить
+              </button>
+            </div>
+            <div class="px-2.5 py-2 text-xs font-medium text-ink truncate">${escapeHtml(loc.name)}</div>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.loc-card').forEach(card => {
+        card.addEventListener('click', () => {
+          selectLocation(card.dataset.locId);
+        });
+      });
+
+      grid.querySelectorAll('.zoom-loc-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const loc = CONFIG.locations[Number(btn.dataset.zoomLocIdx)];
+          if (loc) openLightbox(loc.image, loc.name, 'Праздничный фон Геленджика для вашей открытки.', false);
+        });
+      });
+    }
+
+    function selectLocation(locId) {
+      state.gelendzhikLocationId = locId;
+      renderLocationsGrid();
+      updateAllViews();
+    }
+
+    function setSwitchUI(btn, enabled) {
+      btn.setAttribute('aria-checked', String(enabled));
+      const knob = btn.querySelector('span');
+      if (enabled) {
+        btn.classList.remove('bg-gray-200');
+        btn.classList.add('bg-forest');
+        knob.classList.remove('translate-x-0');
+        knob.classList.add('translate-x-5');
+      } else {
+        btn.classList.add('bg-gray-200');
+        btn.classList.remove('bg-forest');
+        knob.classList.add('translate-x-0');
+        knob.classList.remove('translate-x-5');
+      }
+    }
+
+    function buildPreviewAndCalculatorHTML() {
+      const style = getSelectedStyle();
+      const decor = getSelectedDecor();
+      const pricing = calculatePricing();
+      const files = getUploadedFilesList();
+      const scenarioMeta = getScenarioMeta();
+
+      let formatLabel = 'Цифровая открытка';
+      if (state.outputFormat === 'print') formatLabel = 'Подготовка к печати (300 DPI)';
+      if (state.outputFormat === 'calendar') formatLabel = 'Календарь А3 на 2027 год';
+
+      const thumbsHTML = files.length > 0
+        ? `
+          <div class="flex items-center gap-1.5 flex-wrap">
+            ${files.slice(0, 4).map(f => f.previewUrl
+              ? `<img src="${f.previewUrl}" alt="" class="w-9 h-9 rounded-md object-cover border border-white shadow-xs" />`
+              : `<span class="w-9 h-9 rounded-md bg-white/90 text-forest text-[9px] font-bold flex items-center justify-center border border-line">HEIC</span>`
+            ).join('')}
+            ${files.length > 4 ? `<span class="text-[11px] font-semibold text-white bg-black/50 px-2 py-1 rounded-md">+${files.length - 4}</span>` : ''}
+          </div>
+        `
+        : `<span class="text-[11px] text-white/90 bg-black/45 backdrop-blur-xs px-2.5 py-1 rounded-md">Ваши фото появятся здесь после загрузки</span>`;
+
+      return `
+        <div class="space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-muted flex items-center gap-1.5">
+              <span class="text-gold">✦</span> Предварительный макет
+            </span>
+            <span class="text-[11px] font-semibold text-forest bg-champagne/60 px-2 py-0.5 rounded-md border border-gold/25">${escapeHtml(style.name)}</span>
+          </div>
+
+          <div class="postcard-mat">
+            <div class="postcard-gold-frame">
+              <span class="postcard-corner postcard-corner-tl"></span>
+              <span class="postcard-corner postcard-corner-tr"></span>
+              <span class="postcard-corner postcard-corner-bl"></span>
+              <span class="postcard-corner postcard-corner-br"></span>
+              <div class="relative rounded-[4px] aspect-[4/3] overflow-hidden" style="background: ${style.fallbackBg};">
+                <img src="${style.image}" alt="${escapeHtml(style.name)}" class="w-full h-full object-cover" onerror="this.style.display='none'" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/15"></div>
+                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-white/92 border border-champagne text-ink text-[10px] font-semibold">
+                  Предварительный макет
+                </span>
+                <div class="absolute bottom-2.5 left-2.5 right-2.5 space-y-1.5">
+                  ${thumbsHTML}
+                </div>
+              </div>
+            </div>
+            <div class="px-2 pt-2.5 pb-0.5 flex items-center justify-between gap-2 text-xs">
+              <span class="text-muted truncate italic">${escapeHtml(state.greetingText || 'С наступающим Новым 2027 годом!')}</span>
+              ${state.familySignature ? `<span class="font-medium text-ink shrink-0">${escapeHtml(state.familySignature)}</span>` : ''}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="bg-canvas border border-line rounded-lg p-2.5">
+              <span class="text-[11px] text-muted block">Сценарий</span>
+              <span class="font-medium text-ink block truncate mt-0.5">${scenarioMeta ? escapeHtml(scenarioMeta.title) : 'Не выбран'}</span>
+            </div>
+            <div class="bg-canvas border border-line rounded-lg p-2.5">
+              <span class="text-[11px] text-muted block">Участники</span>
+              <span class="font-medium text-ink block truncate mt-0.5">${escapeHtml(getParticipantSummary())}</span>
+            </div>
+            <div class="bg-canvas border border-line rounded-lg p-2.5">
+              <span class="text-[11px] text-muted block">Оформление</span>
+              <span class="font-medium text-ink block truncate mt-0.5">${escapeHtml(decor.title)}</span>
+            </div>
+            <div class="bg-canvas border border-line rounded-lg p-2.5">
+              <span class="text-[11px] text-muted block">Формат</span>
+              <span class="font-medium text-ink block truncate mt-0.5">${escapeHtml(formatLabel)}</span>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-line space-y-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-forest block">Расчёт стоимости</span>
+            <ul class="space-y-1.5 text-xs">
+              ${pricing.lines.map(line => `
+                <li class="flex items-start justify-between gap-3">
+                  <span class="text-muted leading-snug">${escapeHtml(line.label)}</span>
+                  <span class="font-semibold shrink-0 ${line.isIndividual ? 'text-forest' : 'text-ink'}">
+                    ${line.isIndividual ? 'Индивидуально' : formatRub(line.amount)}
+                  </span>
+                </li>
+              `).join('')}
+            </ul>
+            ${pricing.needsIndividual ? `
+              <p class="text-[11px] text-forest bg-champagne/50 border border-gold/40 rounded-lg px-2.5 py-1.5">
+                Стоимость объединения рассчитывается индивидуально после оценки фотографий.
+              </p>
+            ` : ''}
+            <div class="pt-3 mt-2 border-t border-line flex items-baseline justify-between gap-2">
+              <span class="text-sm font-semibold text-ink">Итого</span>
+              <span class="text-lg sm:text-xl font-bold text-forest text-right">${escapeHtml(pricing.totalDisplay)}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateAllViews() {
+      const html = buildPreviewAndCalculatorHTML();
+      document.getElementById('desktopPreviewContainer').innerHTML = html;
+      document.getElementById('mobilePreviewContainer').innerHTML = html;
+
+      const pricing = calculatePricing();
+      document.getElementById('mobileAccordionTotal').textContent = pricing.totalDisplay;
+      document.getElementById('mobileStickyPrice').textContent = pricing.totalDisplay;
+
+      const stickyBtn = document.getElementById('mobileStickyActionBtn');
+      stickyBtn.textContent = state.currentStep < 5 ? 'Продолжить' : 'К отправке заявки';
+    }
+
+    function renderFinalOrderSummary() {
+      const box = document.getElementById('finalOrderSummaryBox');
+      const scenarioMeta = getScenarioMeta();
+      const style = getSelectedStyle();
+      const decor = getSelectedDecor();
+      const pricing = calculatePricing();
+      const files = getUploadedFilesList();
+
+      let formatLabel = 'Цифровая открытка';
+      if (state.outputFormat === 'print') formatLabel = 'Подготовка к печати (300 DPI)';
+      if (state.outputFormat === 'calendar') formatLabel = 'Календарь А3 на 2027 год (макет для печати)';
+
+      const addons = [];
+      if (state.gelendzhikEnabled) addons.push(`Фон Геленджик (${state.customLocation.trim() || getSelectedLocation().name})`);
+      if (state.animationEnabled) addons.push('Оживление открытки (видео)');
+      if (state.enhanceDetailEnabled) addons.push('Улучшение качества и детализации');
+
+      box.innerHTML = `
+        <div class="font-semibold text-ink mb-1">Сводка вашего заказа:</div>
+        <div><span class="text-muted">Сценарий:</span> ${scenarioMeta ? escapeHtml(scenarioMeta.title) : 'Не выбран'}</div>
+        <div><span class="text-muted">Участники:</span> ${escapeHtml(getParticipantSummary())}</div>
+        ${pricing.mergeTierUsed ? `<div><span class="text-muted">Тариф объединения:</span> ${escapeHtml(pricing.mergeTierUsed.label)} (${pricing.mergeTierUsed.price === null ? 'Индивидуальный расчёт' : '+' + formatRub(pricing.mergeTierUsed.price)})</div>` : ''}
+        <div><span class="text-muted">Фотографии:</span> ${files.length > 0 ? files.map(f => escapeHtml(f.fileName)).join(', ') : 'Можно прикрепить в Telegram'}</div>
+        <div><span class="text-muted">Стиль:</span> ${escapeHtml(style.name)}</div>
+        <div><span class="text-muted">Новогоднее оформление:</span> ${escapeHtml(decor.title)}</div>
+        <div><span class="text-muted">Доп. услуги:</span> ${addons.length ? escapeHtml(addons.join(', ')) : 'Нет'}</div>
+        <div><span class="text-muted">Формат:</span> ${escapeHtml(formatLabel)}</div>
+        <div class="pt-1.5 mt-1.5 border-t border-line font-bold text-forest">
+          Итого: ${escapeHtml(pricing.totalDisplay)}
+          ${pricing.needsIndividual ? ' • Требуется подтверждение цены' : ''}
+        </div>
+      `;
+    }
+
+    function buildTelegramMessage() {
+      const scenarioMeta = getScenarioMeta();
+      const style = getSelectedStyle();
+      const decor = getSelectedDecor();
+      const pricing = calculatePricing();
+      const files = getUploadedFilesList();
+
+      let formatLabel = 'Цифровая открытка';
+      if (state.outputFormat === 'print') formatLabel = 'Подготовка файла к печати (300 DPI)';
+      if (state.outputFormat === 'calendar') formatLabel = 'Календарь А3 на 2027 год (макет для печати)';
+
+      const addons = [];
+      if (state.gelendzhikEnabled) addons.push(`Замена фона на Геленджик (${state.customLocation.trim() || getSelectedLocation().name})`);
+      if (state.animationEnabled) addons.push('Оживление открытки (видео)');
+      if (state.enhanceDetailEnabled) addons.push('Улучшение качества и детализации');
+
+      const filesLines = files.length > 0
+        ? files.map((f, i) => {
+            const extras = [f.personName ? `имя: ${f.personName}` : '', f.comment ? `комм.: ${f.comment}` : ''].filter(Boolean).join('; ');
+            return `  ${i + 1}. [${f.role}] ${f.fileName}${extras ? ` (${extras})` : ''}`;
+          }).join('\n')
+        : '  Прикреплю фотографии в чате';
+
+      const mergeTierLine = pricing.mergeTierUsed
+        ? `Тариф объединения: ${pricing.mergeTierUsed.label} (${pricing.mergeTierUsed.price === null ? 'Индивидуальный расчёт' : '+' + formatRub(pricing.mergeTierUsed.price)})`
+        : null;
+
+      const costText = pricing.needsIndividual
+        ? `${pricing.totalDisplay} — Требуется подтверждение цены (индивидуальный расчёт)`
+        : pricing.totalDisplay;
+
+      const lines = [
+        'ЗАЯВКА — НОВОГОДНЯЯ МАСТЕРСКАЯ 2027',
+        '────────────────────────',
+        `Имя: ${state.clientName}`,
+        `Контакт: ${state.clientContact}`,
+        '',
+        `Сценарий: ${scenarioMeta ? scenarioMeta.title : 'Не указан'}`,
+        `Количество участников: ${getParticipantSummary()}`,
+        ...(mergeTierLine ? [mergeTierLine] : []),
+        'Загруженные фотографии:',
+        filesLines,
+        '',
+        `Выбранный стиль: ${style.name}`,
+        `Новогоднее оформление: ${decor.title}`,
+        `Дополнительные услуги: ${addons.length ? addons.join(', ') : 'Нет'}`,
+        `Формат результата: ${formatLabel}`,
+        '',
+        `Текст поздравления: ${state.greetingText || 'Не указан'}`,
+        `Подпись / фамилия: ${state.familySignature || 'Не указана'}`,
+        `Имена участников: ${state.participantsNames || 'Не указаны'}`,
+        `Расположение людей: ${state.placementWishes || 'На усмотрение дизайнера'}`,
+        `Пожелания по оформлению: ${state.designPreferences || 'Нет'}`,
+        `Желаемый срок: ${state.desiredDeadline || 'Не указан'}`,
+        `Комментарий к заказу: ${state.orderComment || 'Нет'}`,
+        `Согласие на публикацию в портфолио: ${state.consentPortfolio ? 'Да' : 'Нет'}`,
+        '────────────────────────',
+        `ИТОГОВАЯ СТОИМОСТЬ: ${costText}`
+      ];
+
+      return lines.join('\n');
+    }
+
+    function renderExamplesAndTerms() {
+      const grid = document.getElementById('examplesGrid');
+      grid.innerHTML = CONFIG.examples.map((ex, idx) => `
+        <div class="bg-canvas border border-line rounded-xl overflow-hidden flex flex-col">
+          <div class="relative aspect-[4/3] bg-champagne/30 overflow-hidden">
+            ${ex.isVideo
+              ? `<video src="${ex.image}" poster="${ex.poster || ''}" autoplay loop muted playsinline class="w-full h-full object-cover"></video>`
+              : `<img src="${ex.image}" alt="${escapeHtml(ex.title)}" class="w-full h-full object-cover" onerror="this.style.display='none'" />`
+            }
+            <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-white/90 text-ink text-[10px] font-semibold">
+              ${ex.isVideo ? 'Видео-пример' : 'Пример оформления'}
+            </span>
+            <button
+              type="button"
+              data-example-idx="${idx}"
+              class="zoom-example-btn absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-md bg-white/90 hover:bg-white text-ink text-[11px] font-medium shadow-xs"
+            >
+              ${ex.isVideo ? 'Смотреть' : 'Увеличить'}
+            </button>
+          </div>
+          <div class="p-4 flex-1">
+            <h3 class="text-sm font-semibold text-ink">${escapeHtml(ex.title)}</h3>
+            <p class="text-xs text-muted mt-1 leading-relaxed">${escapeHtml(ex.caption)}</p>
+          </div>
+        </div>
+      `).join('');
+
+      grid.querySelectorAll('.zoom-example-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const ex = CONFIG.examples[Number(btn.dataset.exampleIdx)];
+          if (ex) openLightbox(ex.image, ex.title, ex.caption, Boolean(ex.isVideo));
+        });
+      });
+
+      if (Array.isArray(CONFIG.reviews) && CONFIG.reviews.length > 0) {
+        const revSec = document.getElementById('reviewsSection');
+        revSec.classList.remove('hidden');
+        document.getElementById('reviewsGrid').innerHTML = CONFIG.reviews.map(r => `
+          <div class="bg-canvas border border-line rounded-xl p-5 space-y-2">
+            <p class="text-sm text-ink leading-relaxed">«${escapeHtml(r.text)}»</p>
+            <p class="text-xs font-semibold text-muted">— ${escapeHtml(r.author)}</p>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('termsGrid').innerHTML = CONFIG.terms.map(t => `
+        <div class="bg-surface border border-line rounded-xl p-4 space-y-1">
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-forest">${escapeHtml(t.title)}</h4>
+          <p class="text-xs sm:text-sm text-muted leading-relaxed">${escapeHtml(t.text)}</p>
+        </div>
+      `).join('');
+    }
+
+    function handleHeroImageFallback(img) {
+      if (!img.dataset.triedFallback) {
+        img.dataset.triedFallback = '1';
+        img.src = 'images/style-palace.jpg';
+      } else {
+        img.classList.add('hidden');
+        document.getElementById('heroFallbackCard').classList.remove('hidden');
+      }
+    }
+
+    function openLightbox(src, title, desc, isVideo = false) {
+      const modal = document.getElementById('lightboxModal');
+      const img = document.getElementById('lightboxImg');
+      const video = document.getElementById('lightboxVideo');
+      const fallback = document.getElementById('lightboxFallback');
+      document.getElementById('lightboxTitle').textContent = title || 'Пример оформления';
+      document.getElementById('lightboxDesc').textContent = desc || '';
+
+      fallback.classList.add('hidden');
+      video.pause();
+
+      if (isVideo) {
+        img.classList.add('hidden');
+        video.classList.remove('hidden');
+        video.src = src;
+        video.onerror = () => {
+          video.classList.add('hidden');
+          fallback.classList.remove('hidden');
+        };
+        video.play().catch(() => {});
+      } else {
+        video.classList.add('hidden');
+        video.removeAttribute('src');
+        img.classList.remove('hidden');
+        img.src = src;
+        img.onerror = () => {
+          img.classList.add('hidden');
+          fallback.classList.remove('hidden');
+        };
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      const video = document.getElementById('lightboxVideo');
+      video.pause();
+      video.currentTime = 0;
+      document.getElementById('lightboxModal').classList.add('hidden');
+    }
+
+    function init() {
+      const P = CONFIG.prices;
+
+      document.getElementById('heroBasePriceBadge').textContent = `От ${formatRub(P.baseCard)}`;
+      document.getElementById('priceTagGelendzhik').textContent = `+${formatRub(P.gelendzhikBg)}`;
+      document.getElementById('priceTagAnimation').textContent = `+${formatRub(P.animation)}`;
+      document.getElementById('priceTagEnhance').textContent = `+${formatRub(P.enhanceDetail)}`;
+      document.getElementById('priceTagDigital').textContent = `В базе (${formatRub(P.baseCard)})`;
+      document.getElementById('priceTagPrint').textContent = `+${formatRub(P.printPrep)}`;
+      document.getElementById('priceTagCalendar').textContent = `+${formatRub(P.calendarA3)}`;
+      document.getElementById('modalTgHandle').textContent = `@${CONFIG.telegramUsername}`;
+
+      document.querySelectorAll('[data-next-step]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const next = Number(btn.dataset.nextStep);
+          if (state.currentStep === 1 && !state.scenario) {
+            showStep1Error('Пожалуйста, выберите один из трёх сценариев заказа, чтобы продолжить.');
+            return;
+          }
+          goToStep(next);
+        });
+      });
+      document.querySelectorAll('[data-prev-step]').forEach(btn => {
+        btn.addEventListener('click', () => goToStep(Number(btn.dataset.prevStep)));
+      });
+
+      const toggleGel = document.getElementById('toggleGelendzhik');
+      toggleGel.addEventListener('click', () => {
+        state.gelendzhikEnabled = !state.gelendzhikEnabled;
+        setSwitchUI(toggleGel, state.gelendzhikEnabled);
+        document.getElementById('gelendzhikPanel').classList.toggle('hidden', !state.gelendzhikEnabled);
+        document.getElementById('addonGelendzhikCard').classList.toggle('border-forest', state.gelendzhikEnabled);
+        updateAllViews();
+      });
+
+      document.getElementById('customLocationInput').addEventListener('input', (e) => {
+        state.customLocation = e.target.value;
+        updateAllViews();
+      });
+
+      const toggleAnim = document.getElementById('toggleAnimation');
+      toggleAnim.addEventListener('click', () => {
+        state.animationEnabled = !state.animationEnabled;
+        setSwitchUI(toggleAnim, state.animationEnabled);
+        document.getElementById('addonAnimationCard').classList.toggle('border-forest', state.animationEnabled);
+        updateAllViews();
+      });
+
+      document.getElementById('previewAnimationExampleBtn').addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        openLightbox('images/example-alive.mp4', 'Оживление семейной открытки', 'Пример того, как статичный портрет превращается в живое праздничное видео.', true);
+      });
+
+      const toggleEnh = document.getElementById('toggleEnhance');
+      toggleEnh.addEventListener('click', () => {
+        state.enhanceDetailEnabled = !state.enhanceDetailEnabled;
+        setSwitchUI(toggleEnh, state.enhanceDetailEnabled);
+        document.getElementById('addonEnhanceCard').classList.toggle('border-forest', state.enhanceDetailEnabled);
+        updateAllViews();
+      });
+
+      document.querySelectorAll('.format-option').forEach(card => {
+        const radio = card.querySelector('input[type="radio"]');
+        radio.addEventListener('change', () => {
+          state.outputFormat = radio.value;
+          document.querySelectorAll('.format-option').forEach(c => {
+            const active = c.dataset.format === state.outputFormat;
+            c.classList.toggle('border-forest', active);
+            c.classList.toggle('bg-forestSoft/55', active);
+            c.classList.toggle('border-line', !active);
+          });
+          updateAllViews();
+        });
+      });
+      document.querySelector('.format-option[data-format="digital"]').classList.add('border-forest', 'bg-forestSoft/55');
+
+      document.getElementById('previewCalendarExampleBtn').addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        openLightbox('images/example-calendar-a3.jpg', 'Календарь А3 на 2027 год', 'Пример оформления: крупный семейный портрет в верхней части и календарная сетка на 2027 год внизу.', false);
+      });
+
+      const presetsBox = document.getElementById('greetingPresets');
+      presetsBox.innerHTML = CONFIG.greetingPresets.map(text => `
+        <button type="button" class="px-3 py-1.5 rounded-lg border border-line hover:border-gold bg-canvas hover:bg-champagne/40 text-xs text-ink transition-colors text-left">
+          ${escapeHtml(text)}
+        </button>
+      `).join('');
+      presetsBox.querySelectorAll('button').forEach((btn, idx) => {
+        btn.addEventListener('click', () => {
+          state.greetingText = CONFIG.greetingPresets[idx];
+          document.getElementById('greetingText').value = state.greetingText;
+          updateAllViews();
+        });
+      });
+
+      document.getElementById('greetingText').addEventListener('input', (e) => {
+        state.greetingText = e.target.value;
+        updateAllViews();
+      });
+      const sigStep4 = document.getElementById('familySignature');
+      const sigStep5 = document.getElementById('orderSignature');
+      sigStep4.addEventListener('input', (e) => {
+        state.familySignature = e.target.value;
+        sigStep5.value = e.target.value;
+        updateAllViews();
+      });
+      sigStep5.addEventListener('input', (e) => {
+        state.familySignature = e.target.value;
+        sigStep4.value = e.target.value;
+        updateAllViews();
+      });
+      document.getElementById('participantsNames').addEventListener('input', (e) => { state.participantsNames = e.target.value; });
+      document.getElementById('placementWishes').addEventListener('input', (e) => { state.placementWishes = e.target.value; });
+      document.getElementById('designPreferences').addEventListener('input', (e) => { state.designPreferences = e.target.value; });
+
+      document.getElementById('clientName').addEventListener('input', (e) => { state.clientName = e.target.value; });
+      document.getElementById('clientContact').addEventListener('input', (e) => { state.clientContact = e.target.value; });
+      document.getElementById('desiredDeadline').addEventListener('input', (e) => { state.desiredDeadline = e.target.value; });
+      document.getElementById('orderComment').addEventListener('input', (e) => { state.orderComment = e.target.value; });
+      document.getElementById('consentProcessing').addEventListener('change', (e) => { state.consentProcessing = e.target.checked; });
+      document.getElementById('consentPortfolio').addEventListener('change', (e) => { state.consentPortfolio = e.target.checked; });
+
+      document.getElementById('orderForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const errBox = document.getElementById('orderFormError');
+        if (!state.clientName.trim() || !state.clientContact.trim()) {
+          errBox.textContent = 'Пожалуйста, укажите ваше имя и контакт (Telegram или телефон).';
+          errBox.classList.remove('hidden');
+          return;
+        }
+        if (!state.consentProcessing) {
+          errBox.textContent = 'Необходимо подтвердить согласие на обработку фотографий для выполнения заказа.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+        errBox.classList.add('hidden');
+
+        const msg = buildTelegramMessage();
+        document.getElementById('telegramMessagePreview').value = msg;
+        document.getElementById('openTelegramBtn').href = `https://t.me/${CONFIG.telegramUsername}?text=${encodeURIComponent(msg)}`;
+        document.getElementById('copySuccessNote').classList.add('hidden');
+        document.getElementById('telegramModal').classList.remove('hidden');
+      });
+
+      document.getElementById('copyTelegramTextBtn').addEventListener('click', () => {
+        const ta = document.getElementById('telegramMessagePreview');
+        ta.select();
+        ta.setSelectionRange(0, 99999);
+        try {
+          document.execCommand('copy');
+          document.getElementById('copySuccessNote').classList.remove('hidden');
+        } catch (err) {
+          document.getElementById('copySuccessNote').textContent = 'Выделите текст выше и скопируйте его вручную.';
+          document.getElementById('copySuccessNote').classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('closeTelegramModalBtn').addEventListener('click', () => {
+        document.getElementById('telegramModal').classList.add('hidden');
+      });
+      document.getElementById('telegramModal').addEventListener('click', (e) => {
+        if (e.target.id === 'telegramModal') document.getElementById('telegramModal').classList.add('hidden');
+      });
+      document.getElementById('closeLightboxBtn').addEventListener('click', closeLightbox);
+      document.getElementById('lightboxModal').addEventListener('click', (e) => {
+        if (e.target.id === 'lightboxModal') closeLightbox();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeLightbox();
+          document.getElementById('telegramModal').classList.add('hidden');
+        }
+      });
+
+      document.getElementById('heroZoomBtn').addEventListener('click', () => {
+        const imgSrc = document.getElementById('heroShowcaseImg').getAttribute('src');
+        openLightbox(imgSrc, 'Семейная новогодняя открытка 2027', 'Пример оформления: объединение близких в единой праздничной композиции.', false);
+      });
+
+      document.getElementById('mobileStickyActionBtn').addEventListener('click', () => {
+        if (state.currentStep === 1 && !state.scenario) {
+          showStep1Error('Пожалуйста, выберите один из трёх сценариев заказа, чтобы продолжить.');
+          document.getElementById('constructor').scrollIntoView({ behavior: 'smooth' });
+          return;
+        }
+        if (state.currentStep < 5) {
+          goToStep(state.currentStep + 1);
+        } else {
+          document.getElementById('orderForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+
+      const mobileBar = document.getElementById('mobileStickyBar');
+      document.addEventListener('focusin', (e) => {
+        if (e.target.matches('input, textarea')) mobileBar.classList.add('translate-y-full');
+      });
+      document.addEventListener('focusout', () => {
+        mobileBar.classList.remove('translate-y-full');
+      });
+
+      renderStepNav();
+      renderScenarios();
+      renderStylesGallery();
+      renderDecorCards();
+      renderLocationsGrid();
+      renderExamplesAndTerms();
+      updateAllViews();
+    }
+
+    init();
+  </script>
+</body>
+</html>
